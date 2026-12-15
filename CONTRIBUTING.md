@@ -36,7 +36,8 @@
 
 ## 贡献方向
 
-- **班次数据**：对照 CityU AIMS 更新 `data/sections/<课程代码>.json`（开课时间、教师、教室、CRN）
+- **班次数据**：对照 CityU AIMS 更新 `data/sections/<课程代码>.json`（开课时间、教师、教室、CRN），更新后运行 `node tools/build-programme-bundles.mjs` 重新生成各项目的打包文件
+- **回归测试**：修改 `assets/shared.js`、`assets/planner.js` 或数据后运行 `node --test tools/test-progressive-loading.cjs`
 - **课程评价**：按 `data/sources.json` + `data/source-reviews/` + `data/reviews/` 三层结构整理社区评价，**必须附原帖链接，保留原作者措辞，不得编造**
 - **课程资料**：`docs/` 官方课程 PDF 与 `data/course-documents/` 逐页翻译
 - **前端功能与修复**：排课器（`assets/planner.js`）、课程页（`assets/course.js`）、共享组件（`assets/shared.js`）等

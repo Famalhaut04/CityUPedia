@@ -50,14 +50,10 @@
     const myReview = MSDS.getCourseReview(course.code);
     let added = isAdded;
     // 原始记录：一个班次可能对应多条“每周上课时间”（如一周两次课），表格需要逐条展示
-    const primaries = course.eligible_sections.filter((section) => Number(section.credits) > 0);
-    const tutorials = course.eligible_sections.filter((section) => Number(section.credits) === 0);
-    // 去重后的 tutorial 列表：用于挑选默认值（同一 tutorial 的多次上课时间不算多个选项）
-    const tutorialOptions = MSDS.uniqueByKey(tutorials);
-    const defaultPrimary = MSDS.uniqueByKey(primaries)[0] || course.eligible_sections[0];
-    const defaultTutorial = MSDS.pickTutorial(defaultPrimary, tutorialOptions);
-    let chosenTutorialCrn = selections[course.code]?.tutorialCrn
-      ?? (defaultTutorial ? MSDS.sectionKey(defaultTutorial) : null);
+    // 导修/实验班按班号识别（T*、L* 或 0 学分）；表格需要逐条展示原始记录
+    const tutorials = MSDS.splitSections(course.eligible_sections, "").companions;
+    const defaultSelection = MSDS.makeDefaultSelection(course, activeSemester, currentProgramme);
+    let chosenTutorialCrn = selections[course.code]?.tutorialCrn ?? defaultSelection.tutorialCrn;
     const instructors = [...new Set(course.eligible_sections.map((section) => section.instructor).filter(Boolean))].join("；");
     const webStatus = course.eligible_sections.some((section) => section.web === "Y") ? "有班次可网页注册" : "不可正常网页注册，请联系课程单位";
     const titleNote = course.title_changed ? `本学期课表名称：${course.schedule_title}` : "课程名称与课表一致";
@@ -175,14 +171,17 @@
                 <tbody>${(() => {
                   const seenTutorialKeys = new Set();
                   return course.eligible_sections.map((section) => {
-                    const isFirstTutorialMeeting = Number(section.credits) === 0 && !seenTutorialKeys.has(MSDS.sectionKey(section));
+                    const isFirstTutorialMeeting = tutorials.includes(section) && !seenTutorialKeys.has(MSDS.sectionKey(section));
                     if (isFirstTutorialMeeting) seenTutorialKeys.add(MSDS.sectionKey(section));
                     const restricted = MSDS.sectionRestrictedProgrammes(section);
+                    // 导修/实验班与主课配套，不是单独计学分的班次
+                    const isCompanion = tutorials.includes(section);
+                    const companionName = MSDS.companionLabel(String(section.section).trim().charAt(0).toUpperCase());
                     return `
                   <tr>
                     ${tutorials.length ? `<td>${isFirstTutorialMeeting ? `<input type="radio" class="tutorial-pick" name="tutorial-pick" value="${MSDS.escapeHtml(MSDS.sectionKey(section))}" ${MSDS.sectionKey(section) === String(chosenTutorialCrn) ? "checked" : ""}>` : ""}</td>` : ""}
-                    <td><strong>${MSDS.escapeHtml(section.section)}</strong><span>${Number(section.credits) === 0 ? "Tutorial · 0 学分" : `${section.credits} 学分`}</span>${restricted.length ? `<span class="section-restriction">仅限：${MSDS.escapeHtml(restricted.join("、"))}</span>` : ""}</td>
-                    <td><strong>${MSDS.escapeHtml(MSDS.DAY_NAMES[section.day] || section.day)} ${MSDS.escapeHtml(section.time)}</strong><span>${MSDS.escapeHtml(section.date)}</span></td>
+                    <td><strong>${MSDS.escapeHtml(section.section)}</strong><span>${isCompanion ? MSDS.T(companionName) : `${section.credits} 学分`}</span>${restricted.length ? `<span class="section-restriction">仅限：${MSDS.escapeHtml(restricted.join("、"))}</span>` : ""}</td>
+                    <td><strong>${MSDS.sectionDays(section).map((day) => MSDS.DAY_NAMES[day] || day).join(" / ")} ${MSDS.escapeHtml(section.time) || "时间待定"}</strong><span>${MSDS.escapeHtml(section.date)}</span></td>
                     <td><strong>${MSDS.escapeHtml([section.building, section.room].filter(Boolean).join(" "))}</strong></td>
                     <td><strong>${MSDS.escapeHtml(section.instructor)}</strong></td>
                     <td><strong>${MSDS.escapeHtml(section.crn)}</strong><span>${section.web === "Y" ? "可网页注册" : "WEB=N"}</span></td>
@@ -237,7 +236,7 @@
         MSDS.showToast(`已取消选择 ${course.code}`);
         return;
       }
-      current[course.code] = MSDS.makeDefaultSelection(course);
+      current[course.code] = MSDS.makeDefaultSelection(course, activeSemester, programme);
       if (chosenTutorialCrn) {
         current[course.code].tutorialCrn = chosenTutorialCrn;
       }

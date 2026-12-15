@@ -2,8 +2,10 @@
   "use strict";
 
   const DAYS = ["M", "T", "W", "R", "F", "S"];
+  const SUNDAY = "U";
   const START_HOUR = 9;
-  const END_HOUR = 22;
+  // 最晚的班次 22:50 结束（EE5436 T61、MGT6323 S02 等），时间轴需要留到 23:00
+  const END_HOUR = 23;
   const COLORS = [
     ["#dceee6", "#145f49", "#0e4938"],
     ["#e1ecf4", "#275b83", "#204c6c"],
@@ -17,6 +19,8 @@
   let courses = [];
   let programmes = [];
   let activeProgramme = MSDS.getStoredProgramme() || MSDS.DEFAULT_PROGRAMME;
+  // 项目打包文件与课程目录并行下载（见 shared.js 的 preloadProgrammeBundle）
+  MSDS.preloadProgrammeBundle?.(activeProgramme);
   let activeSemester = MSDS.getStoredSemester ? MSDS.getStoredSemester() : "SemA";
   let activeCollege = "";
   let activeDepartment = "";
@@ -27,9 +31,11 @@
   let activeSemesterFilter = activeSemester;
   let programmeLoadId = 0;
   let programmeLoadError = "";
+  let clearArmedTimer = null;
 
   const listElement = document.getElementById("course-list");
   const selectedListElement = document.getElementById("selected-list");
+  const clearButton = document.getElementById("clear-selection");
 
   function currentProgramme() {
     return MSDS.getProgramme(data, activeProgramme);
@@ -48,19 +54,63 @@
     return courses.find((course) => course.code === code);
   }
 
-  // 从课程的 prerequisites 字段里提取出所有有效课程代码（必须是课程库中存在的）
-  function prereqCodes(course) {
+  // 当前项目有周日班次时（法律学院调解实务、MBA 周末班等），课表和星期筛选追加周日
+  function visibleDays() {
+    const hasSunday = programmeCourses().some((course) =>
+      course.eligible_sections.some((section) => MSDS.sectionDays(section).includes(SUNDAY)));
+    return hasSunday ? [...DAYS, SUNDAY] : DAYS;
+  }
+
+  // 当前课表学期下的班次拆分；学期标签筛选为“全部”时不按学期拆
+  function splitFor(course, semester = activeSemester) {
+    return MSDS.splitSections(course.eligible_sections, semester);
+  }
+
+  // 从 prerequisites 里取出“且”关系的课程组，组内课程是“或”的关系：
+  // "CS3334 and (MA2176 or MA2170 or MA2172)" → [[CS3334], [MA2176, MA2170, MA2172]]。
+  // 只在课程代码紧邻 and 时切分，避免把 "Design and Analysis" 这类课程名切开。
+  function prereqGroups(course) {
     const text = course?.prerequisites;
     if (!text || text === "Nil") return [];
     const known = new Set(courses.map((c) => c.code));
-    const matches = String(text).match(/\b[A-Z]{2,5}\s?-?\d{4}[A-Z]?\b/g) || [];
-    return [...new Set(matches.map((m) => m.replace(/\s|-/g, "")))].filter((code) => known.has(code));
+    return String(text)
+      .replace(/([A-Z0-9)])\s+and\s+(?=[A-Z]\d|\()/gi, "$1\n")
+      .split(/[\n,，;；]/)
+      .map((part) => [...new Set((part.match(/\b[A-Z]{2,5}\s?-?\d{4}[A-Z]?\b/g) || []).map((m) => m.replace(/\s|-/g, "")))])
+      .map((codes) => codes.filter((code) => known.has(code)))
+      .filter((codes) => codes.length);
   }
 
-  // 该课程若加入课表，前置要求中有哪些课程尚未选（返回未满足的代码列表）
+  // 该课程若加入课表，哪些先修要求尚未满足：每组内任一门已选即算满足
   function unmetPrereqs(course) {
-    if (!course || course.prerequisites === "Nil" || !course.prerequisites) return [];
-    return prereqCodes(course).filter((code) => !selections[code]);
+    return prereqGroups(course)
+      .map((codes) => ({ codes, met: codes.some((code) => selections[code]) }))
+      .filter((group) => !group.met);
+  }
+
+  // 某个班次键对应的全部上课时间（同一 CRN 可能一周多次，多日班次按天拆开）
+  function meetingsFor(course, key) {
+    return course.eligible_sections
+      .filter((item) => MSDS.sectionKey(item) === String(key))
+      .flatMap(MSDS.sectionMeetings);
+  }
+
+  // 同一天同一时间出现多条记录（如同一节课分两个教室平行上课）时合并成一格，
+  // 避免课表上出现“自己和自己冲突”的假重叠
+  function uniqueMeetings(course, keys) {
+    const byDayTime = new Map();
+    keys.flatMap((key) => meetingsFor(course, key)).forEach((item) => {
+      if (!item.time) return;
+      const dtKey = `${item.day}|${item.time}`;
+      const existing = byDayTime.get(dtKey);
+      if (!existing) {
+        byDayTime.set(dtKey, item);
+        return;
+      }
+      const rooms = new Set([existing, item].map((s) => [s.building, s.room].filter(Boolean).join(" ")).filter(Boolean));
+      if (rooms.size > 1) byDayTime.set(dtKey, { ...existing, building: "", room: [...rooms].join(" / ") });
+    });
+    return [...byDayTime.values()];
   }
 
   // 把所有"已选且为核心课"的事件提取出来，用来检测候选课是否与核心课冲突
@@ -69,19 +119,10 @@
     programmeCourses().forEach((course) => {
       if (!selections[course.code]) return;
       if (requirementTypeOf(course) !== "core") return;
-      const selected = selections[course.code];
-      [selected.primaryCrn, selected.tutorialCrn].filter(Boolean).forEach((key) => {
-        const meetings = course.eligible_sections.filter((item) => MSDS.sectionKey(item) === String(key));
-        const byDayTime = new Map();
-        meetings.forEach((item) => {
-          if (!item.time || !DAYS.includes(item.day)) return;
-          const dtKey = `${item.day}|${item.time}`;
-          if (!byDayTime.has(dtKey)) byDayTime.set(dtKey, item);
-        });
-        byDayTime.forEach((section) => {
-          const [s, e] = section.time.split(" - ");
-          out.push({ day: section.day, start: minutes(s), end: minutes(e), code: course.code });
-        });
+      uniqueMeetings(course, MSDS.selectionKeys(selections[course.code])).forEach((section) => {
+        if (!MSDS.sectionDays(section).length) return;
+        const [s, e] = section.time.split(" - ");
+        out.push({ day: section.day, start: minutes(s), end: minutes(e), code: course.code });
       });
     });
     return out;
@@ -91,20 +132,24 @@
   function conflictsWithCore(course, primaryCrn, tutorialCrn) {
     const cores = coreEvents();
     if (!cores.length) return false;
-    const sections = [];
-    [primaryCrn, tutorialCrn].filter(Boolean).forEach((key) => {
-      course.eligible_sections.filter((s) => MSDS.sectionKey(s) === String(key)).forEach((s) => {
-        if (!s.time || !DAYS.includes(s.day)) return;
-        const [st, et] = s.time.split(" - ");
-        sections.push({ day: s.day, start: minutes(st), end: minutes(et) });
-      });
+    const sections = uniqueMeetings(course, [primaryCrn, tutorialCrn].filter(Boolean)).map((section) => {
+      const [st, et] = section.time.split(" - ");
+      return { day: section.day, start: minutes(st), end: minutes(et) };
     });
     if (!sections.length) return false;
     return sections.some((s) => cores.some((c) => c.day === s.day && s.start < c.end && c.start < s.end));
   }
 
   function reloadSelections() {
+    disarmClear();
     selections = MSDS.getStoredSelections(activeProgramme, activeSemester);
+  }
+
+  function disarmClear() {
+    if (clearArmedTimer === null) return;
+    clearTimeout(clearArmedTimer);
+    clearArmedTimer = null;
+    clearButton.textContent = MSDS.t("toolbar.clear");
   }
 
   // 把 "HH:MM" 转为分钟数（用于时间区间计算）
@@ -128,9 +173,9 @@
         || (activeFilter === "core" || activeFilter === "elective"
           ? requirementTypeOf(course) === activeFilter
           : MSDS.getElectiveGroup(course, activeProgramme) === activeFilter);
-      const primaryDays = course.eligible_sections
-        .filter((section) => Number(section.credits) > 0)
-        .map((section) => section.day);
+      // 星期筛选看该学期（筛选“全部”时看所有学期）的主课在哪几天上课
+      const { primaries } = splitFor(course, activeSemesterFilter === "all" ? "" : activeSemesterFilter);
+      const primaryDays = primaries.flatMap((section) => MSDS.sectionDays(section));
       const matchesDay = activeDay === "all" || primaryDays.includes(activeDay);
       const matchesSemester = activeSemesterFilter === "all" || MSDS.courseOfferedInSemester(course, activeSemesterFilter);
       return matchesSearch && matchesFilter && matchesDay && matchesSemester;
@@ -366,7 +411,20 @@
       .join("");
   }
 
+  // 周日筛选按钮写在 index.html 里；当前项目没有周日班次时隐藏
+  function renderDayFilter() {
+    const sunday = document.querySelector('.day-filter-pill[data-day-filter="U"]');
+    if (!sunday) return;
+    sunday.hidden = !visibleDays().includes(SUNDAY);
+    if (sunday.hidden && activeDay === SUNDAY) {
+      activeDay = "all";
+      document.querySelector('.day-filter-pill[data-day-filter="all"]')?.classList.add("active");
+      sunday.classList.remove("active");
+    }
+  }
+
   function renderCourseList() {
+    renderDayFilter();
     const filtered = filterCourses();
     if (!filtered.length) {
       listElement.innerHTML = '<div class="empty-list">当前项目下没有符合条件的课程</div>';
@@ -376,16 +434,17 @@
     listElement.innerHTML = filtered.map((course) => {
       const rec = MSDS.getRecommendation(course);
       const isAdded = Boolean(selections[course.code]);
-      // 原始记录：一个班次可能对应多条“每周上课时间”（如一周两次课），用于课表文案完整展示
-      const primaries = course.eligible_sections.filter((item) => Number(item.credits) > 0);
-      const tutorials = course.eligible_sections.filter((item) => Number(item.credits) === 0);
+      // 只看当前课表学期的班次；该学期没有收录班次时 split.reference 为真，展示的是其他学期的参照班次
+      const split = splitFor(course);
+      const primaries = split.primaries;
       // 去重后的班次列表：用于“共几个班次”计数与“选择时间”下拉框（同一班次的多次上课时间不算多个选项）
       const primaryOptions = MSDS.uniqueByKey(primaries);
-      const tutorialOptions = MSDS.uniqueByKey(tutorials);
-      const scheduleText = primaries.map((item) => `${MSDS.DAY_NAMES[item.day]} ${item.time}`).join(" / ");
+      const companions = MSDS.uniqueByKey(split.companions);
+      const scheduleText = scheduleTextFor(primaries, split.reference);
       const selectedPrimary = selections[course.code]?.primaryCrn;
-      const selectedTutorial = selections[course.code]?.tutorialCrn
-        || (tutorialOptions.length ? MSDS.sectionKey(MSDS.pickTutorial(MSDS.findSection(course, selectedPrimary) || primaryOptions[0], tutorialOptions)) : null);
+      // 尚未加入时默认停在面向本项目的班次（见 shared.js 的 makeDefaultSelection），而不是列表第一个
+      const defaultPrimary = MSDS.makeDefaultSelection(course, activeSemester, activeProgramme).primaryCrn;
+      const currentPrimary = primaryOptions.find((section) => MSDS.sectionKey(section) === String(selectedPrimary || defaultPrimary)) || primaryOptions[0] || null;
       const coreBadge = requirementTypeOf(course) === "core"
         ? '<span class="mini-badge core">核心</span>'
         : MSDS.recommendationBadge(rec, true);
@@ -406,11 +465,11 @@
       if (unmet.length) blockedClasses.push("has-prereq-warning");
       if (coreConflict) blockedClasses.push("has-core-conflict");
       const blockMsgZh = [
-        unmet.length ? `先修课程未加入：${unmet.join("、")}` : "",
+        unmet.length ? `先修课程未加入：${unmet.map((group) => group.codes.join(" 或 ")).join("、")}` : "",
         coreConflict ? "与核心课时间冲突" : ""
       ].filter(Boolean).join(" · ");
       const blockMsgEn = [
-        unmet.length ? `Prerequisites not added: ${unmet.join(", ")}` : "",
+        unmet.length ? `Prerequisites not added: ${unmet.map((group) => group.codes.join(" or ")).join(", ")}` : "",
         coreConflict ? "Time conflict with core course" : ""
       ].filter(Boolean).join(" · ");
       const isEn = MSDS.getStoredLang() === "en";
@@ -431,14 +490,16 @@
               ${reviewBadge}
             </div>
             <a class="course-title-link" href="course.html?code=${encodeURIComponent(course.code)}">${MSDS.escapeHtml(course.programme_title)}</a>
-            <div class="course-meta"><span>${course.credits} 学分</span><span>${course.sections_loaded ? `${primaryOptions.length} 个主课班次` : "班次加载中…"}</span>${MSDS.ratingStars(rec, { withMeta: false }) ? `<span class="course-rating">${MSDS.ratingStars(rec, { withMeta: false })}</span>` : ""}</div>
+            <div class="course-meta"><span>${course.credits} 学分</span><span>${course.sections_loaded ? (split.reference ? `未收录 ${activeSemester} 班次` : `${primaryOptions.length} 个主课班次`) : "班次加载中…"}</span>${MSDS.ratingStars(rec, { withMeta: false }) ? `<span class="course-rating">${MSDS.ratingStars(rec, { withMeta: false })}</span>` : ""}</div>
             <div class="course-schedule" title="${MSDS.escapeHtml(scheduleText)}">${MSDS.escapeHtml(scheduleText)}</div>
+            ${split.reference ? `<div class="section-note">${MSDS.escapeHtml(`未收录 ${activeSemester} 班次`)}，${MSDS.escapeHtml("以下为参照，实际时段以 AIMS 为准")}</div>` : ""}
             <div class="course-preview" aria-label="${MSDS.escapeHtml(course.code)} 课程预览">
               <p>${MSDS.escapeHtml(rec.summary)}</p>
               <div class="course-preview-tags">${rec.tags.slice(0, 3).map((tag) => `<span>${MSDS.escapeHtml(tag)}</span>`).join("") || `<span>${MSDS.escapeHtml(rec.verdict)}</span>`}</div>
             </div>
-            ${primaryOptions.length > 1 ? `<label class="quick-section-picker"><span>选择时间</span><select data-quick-section="${MSDS.escapeHtml(course.code)}" aria-label="选择 ${MSDS.escapeHtml(course.code)} 上课时间">${sectionOptions(primaryOptions, selectedPrimary || MSDS.sectionKey(primaryOptions[0]))}</select></label>` : ""}
-            ${tutorialOptions.length > 1 ? `<label class="quick-section-picker"><span>选择 Tutorial</span><select data-quick-tutorial="${MSDS.escapeHtml(course.code)}" aria-label="选择 ${MSDS.escapeHtml(course.code)} Tutorial">${sectionOptions(tutorialOptions, selectedTutorial)}</select></label>` : ""}
+            ${primaryOptions.length > 1 ? `<label class="quick-section-picker"><span>选择时间</span><select data-quick-section="${MSDS.escapeHtml(course.code)}" aria-label="选择 ${MSDS.escapeHtml(course.code)} 上课时间">${sectionOptions(primaryOptions, currentPrimary ? MSDS.sectionKey(currentPrimary) : null)}</select></label>` : ""}
+            ${sectionNoteHtml(currentPrimary)}
+            ${companionSelectsHtml(course, split, companions, currentPrimary)}
           </div>
           ${(() => {
             // 所有已添加课程都显示为可再次点击取消的按钮，点击即可撤销选择
@@ -449,6 +510,42 @@
           })()}
         </article>`;
     }).join("");
+  }
+
+  // 卡片上的上课时段：按“星期 时间”去重后用 / 连接；参照其他学期的班次时加前缀提示
+  function scheduleTextFor(primaries, reference) {
+    const slots = [...new Set(primaries.flatMap((section) => MSDS.sectionDays(section).map((day) => `${MSDS.DAY_NAMES[day]} ${section.time}`)))];
+    const text = slots.length ? slots.join(" / ") : "时间待定";
+    // 前缀写班次实际所属的学期（如 SemA 参考），而不是当前课表学期
+    return reference ? `${MSDS.sectionSemester(primaries[0])} 参考 · ${text}` : text;
+  }
+
+  // 当前班次的完整说明：下拉框太窄会把“仅限：…”截掉，这里单独显示一行；
+  // 备注里没写明本项目时标为提醒，由同学自行对照 AIMS
+  function sectionNoteHtml(section) {
+    if (!section) return "";
+    const restricted = MSDS.sectionRestrictedProgrammes(section);
+    const unmatched = restricted.length > 0 && MSDS.sectionProgrammeScore(section, activeProgramme) === 0;
+    const parts = [];
+    if (restricted.length) {
+      parts.push(`${unmatched ? "当前班次仅限：" : "仅限："}${restricted.join("、")}${unmatched ? "（未写明对本项目开放，请以 AIMS 为准）" : ""}`);
+    }
+    if (String(section.available).toUpperCase() === "FULL") parts.push("已满");
+    if (section.web === "N") parts.push("非网页注册");
+    const text = parts.join(" · ");
+    return parts.length ? `<div class="section-note ${unmatched ? "is-warn" : ""}" title="${MSDS.escapeHtml(text)}">${MSDS.escapeHtml(text)}</div>` : "";
+  }
+
+  // 导修/实验班的下拉框：每个班族一个（T 导修、L 实验），已选的优先，否则取与主课同后缀的班次
+  function companionSelectsHtml(course, split, companions, currentPrimary) {
+    const savedKeys = MSDS.selectionKeys(selections[course.code]);
+    const defaults = MSDS.pickCompanions(currentPrimary, companions);
+    return split.families.map((family) => {
+      const members = companions.filter((section) => String(section.section).trim().charAt(0).toUpperCase() === family);
+      const picked = members.find((section) => savedKeys.includes(MSDS.sectionKey(section))) || defaults[family] || members[0];
+      if (members.length < 2) return "";
+      return `<label class="quick-section-picker"><span>选择 ${MSDS.T(MSDS.companionLabel(family))}</span><select data-code="${MSDS.escapeHtml(course.code)}" data-kind="companion" data-quick-tutorial="${MSDS.escapeHtml(course.code)}" data-family="${MSDS.escapeHtml(family)}" aria-label="选择 ${MSDS.escapeHtml(course.code)} ${MSDS.escapeHtml(MSDS.T(MSDS.companionLabel(family)))}">${sectionOptions(members, picked ? MSDS.sectionKey(picked) : null)}</select></label>`;
+    }).join("") + sectionNoteHtml(companions.find((section) => savedKeys.includes(MSDS.sectionKey(section))));
   }
 
   function sectionOptions(sections, selectedKey) {
@@ -470,18 +567,21 @@
 
     selectedListElement.innerHTML = selectedCourses.map((course) => {
       const selected = selections[course.code];
-      const primaries = MSDS.uniqueByKey(course.eligible_sections.filter((section) => Number(section.credits) > 0));
-      const tutorials = MSDS.uniqueByKey(course.eligible_sections.filter((section) => Number(section.credits) === 0));
+      const split = splitFor(course);
+      const primaries = MSDS.uniqueByKey(split.primaries);
+      const companions = MSDS.uniqueByKey(split.companions);
+      const currentPrimary = primaries.find((section) => MSDS.sectionKey(section) === String(selected.primaryCrn)) || primaries[0] || null;
       return `
         <article class="selected-course">
           <div class="selected-course-head">
             <div><a href="course.html?code=${encodeURIComponent(course.code)}">${MSDS.escapeHtml(course.code)}</a><small>${MSDS.escapeHtml(course.programme_title)}</small></div>
+            <button class="selected-course-remove" type="button" data-code="${MSDS.escapeHtml(course.code)}" aria-label="移除 ${MSDS.escapeHtml(course.code)}" title="从课表移除">${MSDS.T("移除")}</button>
           </div>
           <div class="section-selects">
             ${primaries.length
-              ? `<label>主课<select data-code="${MSDS.escapeHtml(course.code)}" data-kind="primary">${sectionOptions(primaries, selected.primaryCrn)}</select></label>`
+              ? `<label>主课<select data-code="${MSDS.escapeHtml(course.code)}" data-kind="primary">${sectionOptions(primaries, currentPrimary ? MSDS.sectionKey(currentPrimary) : null)}</select></label>${sectionNoteHtml(currentPrimary)}`
               : `<p class="selected-course-note">${course.sections_loaded ? MSDS.escapeHtml(MSDS.t("selected.nosection")) : "班次加载中…"}</p>`}
-            ${tutorials.length ? `<label>Tutorial<select data-code="${MSDS.escapeHtml(course.code)}" data-kind="tutorial"><option value="">不选择</option>${sectionOptions(tutorials, selected.tutorialCrn)}</select></label>` : ""}
+            ${companionSelectsHtml(course, split, companions, currentPrimary)}
           </div>
         </article>`;
     }).join("");
@@ -497,7 +597,7 @@
     container.innerHTML = selectedCourses.map((course) => `
       <span class="selected-chip">
         <a href="course.html?code=${encodeURIComponent(course.code)}">${MSDS.escapeHtml(course.code)}</a>
-        <span aria-hidden="true">·</span>
+        <button type="button" data-code="${MSDS.escapeHtml(course.code)}" aria-label="移除 ${MSDS.escapeHtml(course.code)}" title="从课表移除">×</button>
       </span>`).join("");
   }
 
@@ -506,42 +606,32 @@
     programmeCourses().forEach((course, courseIndex) => {
       const selected = selections[course.code];
       if (!selected) return;
-      [selected.primaryCrn, selected.tutorialCrn].filter(Boolean).forEach((key) => {
-        // 同一 CRN 可能一周上多次课（如周四+周三各一次），每条记录都要单独上课表；
-        // 同一天同一时间出现多条记录（如同一节课分两个教室平行上课）则合并成一格，避免课表上出现“自己和自己冲突”的假重叠
-        const meetings = course.eligible_sections.filter((item) => MSDS.sectionKey(item) === String(key));
-        const byDayTime = new Map();
-        meetings.forEach((item) => {
-          if (!item.time || !DAYS.includes(item.day)) return;
-          const dtKey = `${item.day}|${item.time}`;
-          const existing = byDayTime.get(dtKey);
-          if (!existing) {
-            byDayTime.set(dtKey, item);
-            return;
-          }
-          const rooms = new Set([existing, item].map((s) => [s.building, s.room].filter(Boolean).join(" ")).filter(Boolean));
-          if (rooms.size > 1) byDayTime.set(dtKey, { ...existing, building: "", room: [...rooms].join(" / ") });
-        });
-        byDayTime.forEach((section, dtKey) => {
-          const [startText, endText] = section.time.split(" - ");
-          events.push({
-            id: `${course.code}-${key}-${dtKey}`,
-            course,
-            section,
-            start: minutes(startText),
-            end: minutes(endText),
-            color: COLORS[courseIndex % COLORS.length],
-            conflict: false,
-            lane: 0,
-            laneCount: 1
-          });
+      // 同一 CRN 可能一周上多次课（如周四+周三各一次），每条记录都要单独上课表
+      uniqueMeetings(course, MSDS.selectionKeys(selected)).forEach((section, index) => {
+        const days = MSDS.sectionDays(section);
+        if (!section.time || !days.length) return;
+        const [startText, endText] = section.time.split(" - ");
+        if (!minutes(endText)) return;
+        events.push({
+          id: `${course.code}-${MSDS.sectionKey(section)}-${section.day}-${index}`,
+          course,
+          section,
+          start: minutes(startText),
+          end: minutes(endText),
+          color: COLORS[courseIndex % COLORS.length],
+          // 班次不属于当前课表学期（该学期未收录班次时的参照班次）
+          reference: MSDS.sectionSemester(section) !== activeSemester,
+          conflict: false,
+          lane: 0,
+          laneCount: 1
         });
       });
     });
 
+    const days = visibleDays();
     // 冲突检测：先按天分组，按起点排序后用扫描线算法
     // (原本是 O(n²) 的两两比较，30+ 门课时开始卡顿)
-    DAYS.forEach((day) => {
+    days.forEach((day) => {
       const dayEvents = events.filter((event) => event.section.day === day);
       // 排序：起点小的在前；起点相同则结束早的在前（更可能与其他区间重叠）
       dayEvents.sort((a, b) => a.start - b.start || a.end - b.end);
@@ -568,7 +658,7 @@
     });
 
     // 按 lane 分列（用于视觉堆叠）：同一天的事件按起点排序后贪心分配车道
-    DAYS.forEach((day) => {
+    days.forEach((day) => {
       const dayEvents = events.filter((event) => event.section.day === day).sort((a, b) => a.start - b.start || a.end - b.end);
       const laneEnds = [];
       dayEvents.forEach((event) => {
@@ -598,7 +688,9 @@
     const events = selectedEvents();
     const H = hourPx();
     const columns = document.getElementById("day-columns");
-    columns.innerHTML = DAYS.map((day) => {
+    const days = visibleDays();
+    renderDayHeadings(days);
+    columns.innerHTML = days.map((day) => {
       const dayEvents = events.filter((event) => event.section.day === day);
       const dayMaxLane = dayEvents.reduce((max, event) => Math.max(max, event.laneCount), 1);
       const dayHasConflict = dayEvents.some((event) => event.conflict);
@@ -610,11 +702,12 @@
         const room = [event.section.building, event.section.room].filter(Boolean).join(" ");
         const recommendation = MSDS.getRecommendation(event.course);
         const tooltipTags = recommendation.tags.slice(0, 3).map((tag) => `<span class="event-tooltip-tag">${MSDS.escapeHtml(tag)}</span>`).join("");
-        return `<div class="course-event ${event.conflict ? "is-conflict" : ""} ${event.start >= 19 * 60 ? "tooltip-up" : ""} ${event.section.day === "F" ? "tooltip-left" : ""}" role="button" tabindex="0"
+        return `<div class="course-event ${event.conflict ? "is-conflict" : ""} ${event.reference ? "is-reference" : ""} ${event.start >= 19 * 60 ? "tooltip-up" : ""} ${["F", SUNDAY].includes(event.section.day) ? "tooltip-left" : ""}" role="button" tabindex="0"
           data-event-code="${MSDS.escapeHtml(event.course.code)}"
           aria-label="查看 ${MSDS.escapeHtml(event.course.code)} 详情：${MSDS.escapeHtml(recommendation.verdict)}"
           style="top:${top}px;height:${height}px;left:calc(${left}% + 3px);width:calc(${width}% - 6px);--event-bg:${event.color[0]};--event-accent:${event.color[1]};--event-ink:${event.color[2]}">
           <span class="event-label"><strong>${MSDS.escapeHtml(event.course.code)} · ${MSDS.escapeHtml(event.section.section)}</strong>
+            ${event.reference ? `<em class="event-reference">${MSDS.escapeHtml(`${MSDS.sectionSemester(event.section)} 参考`)}</em>` : ""}
             <span>${MSDS.escapeHtml(event.section.time)}</span>
             <span>${MSDS.escapeHtml(room)}</span>
           </span>
@@ -664,6 +757,26 @@
       status.title = "";
       renderConflictDetailList("");
     }
+  }
+
+  // 课表表头：周一到周日都写在 index.html 里，周日用不到时隐藏；
+  // 列数随“是否有周日班次”变化，网格列统一在这里用内联样式指定
+  function renderDayHeadings(days) {
+    const timetable = document.getElementById("timetable");
+    const columns = document.getElementById("day-columns");
+    if (!timetable?.style || !columns?.style) return;
+    // 七列（含周日）时列再窄一些，1366 宽下仍不需要横向滚动
+    const minWidth = days.length > DAYS.length ? 92 : 104;
+    const template = `repeat(${days.length}, minmax(${minWidth}px, 1fr))`;
+    timetable.style.gridTemplateColumns = `60px ${template}`;
+    timetable.style.minWidth = `${60 + days.length * minWidth}px`;
+    columns.style.gridColumn = `2 / ${days.length + 1}`;
+    columns.style.gridTemplateColumns = template;
+    document.querySelectorAll(".day-heading").forEach((heading) => {
+      const index = days.indexOf(heading.dataset.day);
+      heading.hidden = index < 0;
+      heading.style.gridColumn = index < 0 ? "" : String(index + 2);
+    });
   }
 
   // 把冲突按（day, 时间区间）分组，输出易读的明细，例：
@@ -761,10 +874,14 @@
     const status = document.getElementById("course-loading-status");
     if (status) {
       status.hidden = !pending && !programmeLoadError;
-      status.innerHTML = programmeLoadError
+      const html = programmeLoadError
         ? '部分课程信息加载失败，已加载的课程仍可使用。<button type="button" id="retry-course-loading">重试</button>'
         : "课程目录已就绪，正在加载当前专业的班次与评价…";
-      status.querySelector("button")?.addEventListener("click", loadCurrentProgramme);
+      // 加载过程中会频繁重绘，文案没变就不重建节点
+      if (status.innerHTML !== html) {
+        status.innerHTML = html;
+        status.querySelector("button")?.addEventListener("click", loadCurrentProgramme);
+      }
     }
     const selectedPending = programmeCourses().some((course) => selections[course.code] && !course.sections_loaded);
     document.getElementById("export-pdf").disabled = selectedPending;
@@ -789,13 +906,28 @@
       }, 80);
     };
     try {
-      await MSDS.loadCourseDetails([...Object.keys(selections), ...programmeCourses().map((course) => course.code)], { onProgress });
+      await MSDS.loadCourseDetails([...Object.keys(selections), ...programmeCourses().map((course) => course.code)], { onProgress, programme: activeProgramme });
     } catch (error) {
       if (loadId !== programmeLoadId) return;
       programmeLoadError = error.message;
     }
     clearTimeout(repaint);
-    if (loadId === programmeLoadId) renderAll();
+    if (loadId === programmeLoadId) {
+      repairSelections();
+      renderAll();
+    }
+  }
+
+  // 已保存的班次在数据里找不到（如 CRN 更正后）时退回默认班次，避免课程悄悄掉进“未排入课表”
+  function repairSelections() {
+    programmeCourses().forEach((course) => {
+      const saved = selections[course.code];
+      if (!saved || !course.sections_loaded) return;
+      const primaries = MSDS.uniqueByKey(splitFor(course).primaries);
+      if (primaries.length && !primaries.some((section) => MSDS.sectionKey(section) === String(saved.primaryCrn))) {
+        selections[course.code] = selectionForPrimary(course);
+      }
+    });
   }
 
   function applyDefaultSelections() {
@@ -824,7 +956,9 @@
 
   function updateSemesterSwitchUI() {
     document.querySelectorAll("[data-semester-switch]").forEach((button) => {
-      button.classList.toggle("active", button.dataset.semesterSwitch === activeSemester);
+      const active = button.dataset.semesterSwitch === activeSemester;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
     });
     const label = document.getElementById("semester-summary-name");
     if (label) label.textContent = activeSemester;
@@ -832,22 +966,29 @@
     if (summary) summary.textContent = `${currentProgramme().name_zh} · ${activeSemester}`;
   }
 
-  function selectionForPrimary(course, primaryCrn, tutorialCrn) {
-    const selection = MSDS.makeDefaultSelection(course);
-    if (primaryCrn) {
-      selection.primaryCrn = primaryCrn;
-      const tutorials = course.eligible_sections.filter((section) => Number(section.credits) === 0);
-      const matching = MSDS.makeDefaultSelection({
-        ...course,
-        eligible_sections: [MSDS.findSection(course, primaryCrn), ...tutorials].filter(Boolean)
-      });
-      selection.tutorialCrn = matching.tutorialCrn;
-    }
-    if (tutorialCrn) selection.tutorialCrn = tutorialCrn;
-    return selection;
+  // 以某个主课班次为准的选择：导修/实验班取同后缀的班次（C61 → L61），
+  // 第一族写在 tutorialCrn（兼容旧存储），其余班族放 extraCrns
+  function selectionForPrimary(course, primaryCrn) {
+    const primaries = MSDS.uniqueByKey(splitFor(course).primaries);
+    const primary = primaries.find((section) => MSDS.sectionKey(section) === String(primaryCrn)) || primaries[0] || null;
+    const keys = Object.values(MSDS.pickCompanions(primary, MSDS.uniqueByKey(splitFor(course).companions)))
+      .filter(Boolean).map((section) => MSDS.sectionKey(section));
+    return {
+      primaryCrn: primary ? MSDS.sectionKey(primary) : null,
+      tutorialCrn: keys[0] || null,
+      extraCrns: keys.slice(1)
+    };
   }
 
-  function toggleCourse(code, primaryCrn, tutorialCrn) {
+  // 修改某一族配套班的选择（族序与 split.families 一致）
+  function setCompanion(selection, families, family, value) {
+    const keys = families.map((name, index) => (index === 0 ? selection.tutorialCrn : (selection.extraCrns || [])[index - 1]));
+    keys[families.indexOf(family)] = value || null;
+    selection.tutorialCrn = keys[0] || null;
+    selection.extraCrns = keys.slice(1);
+  }
+
+  function toggleCourse(code, primaryCrn) {
     const course = courseByCode(code);
     if (!course) return;
     if (selections[code]) {
@@ -864,7 +1005,7 @@
         MSDS.showToast(`该课程在 ${terms.join(" / ") || "其他"} 学期开设，请切换到对应学期`);
         return;
       }
-      selections[code] = selectionForPrimary(course, primaryCrn, tutorialCrn);
+      selections[code] = selectionForPrimary(course, primaryCrn);
       MSDS.showToast(`已加入 ${code}`);
     }
     renderAll();
@@ -937,7 +1078,7 @@
 
   // ==================== 课表导出为图片型 PDF ====================
   // 用 Canvas 按周课表网格绘制当前学期课表，导出单页图片型 PDF（无第三方依赖）
-  function exportTimetableAsPdf() {
+  async function exportTimetableAsPdf() {
     const events = selectedEvents();
     if (!events.length) {
       MSDS.showToast("当前学期还没有加入课程，无法导出 PDF");
@@ -951,8 +1092,10 @@
     const headerHeight = 110;
     const titleHeight = 78;
     const timeColWidth = 72;
-    const canvasHeight = Math.ceil((headerHeight + titleHeight + (END_HOUR - START_HOUR) * hourHeight) / 10) * 10;
-    const canvasWidth = Math.ceil((timeColWidth + DAYS.length * colWidth) / 10) * 10;
+    const gridBottom = titleHeight + headerHeight + (END_HOUR - START_HOUR) * hourHeight;
+    const canvasHeight = gridBottom + 32;
+    const days = visibleDays();
+    const canvasWidth = Math.ceil((timeColWidth + days.length * colWidth) / 10) * 10;
     canvas.width = canvasWidth * scale;
     canvas.height = canvasHeight * scale;
     const ctx = canvas.getContext("2d");
@@ -978,8 +1121,9 @@
     ctx.fillRect(0, gridTop, canvasWidth, headerHeight);
     ctx.fillStyle = "#2B2822";
     ctx.font = "700 17px 'Inter','Noto Sans SC',sans-serif";
+    ctx.textAlign = "center";
     ctx.fillText("GMT+8", timeColWidth / 2, gridTop + headerHeight / 2);
-    DAYS.forEach((day, index) => {
+    days.forEach((day, index) => {
       const x = timeColWidth + index * colWidth;
       ctx.fillStyle = "#FAF9F5";
       ctx.fillRect(x, gridTop, colWidth, headerHeight);
@@ -1006,18 +1150,18 @@
       ctx.font = "500 12px 'Inter',sans-serif";
       ctx.fillText(`${String(hour).padStart(2, "0")}:00`, 8, y + 16);
     }
-    DAYS.forEach((day, index) => {
+    days.forEach((day, index) => {
       const x = timeColWidth + index * colWidth;
       ctx.strokeStyle = "#EAE7DE";
       ctx.beginPath();
       ctx.moveTo(x, gridTop + headerHeight);
-      ctx.lineTo(x, canvasHeight);
+      ctx.lineTo(x, gridBottom);
       ctx.stroke();
     });
 
     // 课程块
     events.forEach((event) => {
-      const dayIndex = DAYS.indexOf(event.section.day);
+      const dayIndex = days.indexOf(event.section.day);
       if (dayIndex < 0) return;
       const x = timeColWidth + dayIndex * colWidth + event.lane * (colWidth / event.laneCount);
       const y = gridTop + headerHeight + ((event.start - START_HOUR * 60) / 60) * hourHeight;
@@ -1027,7 +1171,7 @@
       ctx.fillRect(x + 2, y + 2, width - 4, height - 4);
       ctx.fillStyle = event.color[2];
       ctx.font = "700 13px 'Inter',sans-serif";
-      ctx.fillText(`${event.course.code} · ${event.section.section}`, x + 8, y + 16);
+      ctx.fillText(`${event.course.code} · ${event.section.section}${event.reference ? ` (${MSDS.sectionSemester(event.section)} ref.)` : ""}`, x + 8, y + 16);
       ctx.font = "500 11px 'Inter',sans-serif";
       ctx.fillText(event.section.time, x + 8, y + 33);
       const room = [event.section.building, event.section.room].filter(Boolean).join(" ");
@@ -1043,19 +1187,26 @@
 
     const blob = new Blob([pdfBytes], { type: "application/pdf" });
     const fileName = `cityu-timetable-${activeProgramme}-${activeSemester}-${new Date().toISOString().slice(0, 10)}.pdf`;
-    const file = new File([blob], fileName, { type: "application/pdf" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: "CityU 课表 PDF" }).catch(() => {});
-    } else {
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    if (window.matchMedia("(pointer: coarse)").matches && navigator.share) {
+      const file = new File([blob], fileName, { type: "application/pdf" });
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "CityU 课表 PDF" });
+          MSDS.showToast("已导出课表 PDF（图片型）");
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
     }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
     MSDS.showToast("已导出课表 PDF（图片型）");
   }
 
@@ -1151,18 +1302,25 @@
       renderCourseList();
     });
 
-    document.querySelectorAll(".day-filter-pill").forEach((button) => {
-      button.addEventListener("click", () => {
-        activeDay = button.dataset.dayFilter;
-        document.querySelectorAll(".day-filter-pill").forEach((item) => item.classList.toggle("active", item === button));
-        renderCourseList();
-      });
+    document.querySelector(".day-filter-row")?.addEventListener("click", (event) => {
+      const button = event.target.closest(".day-filter-pill");
+      if (!button) return;
+      activeDay = button.dataset.dayFilter;
+      document.querySelectorAll(".day-filter-pill").forEach((item) => item.classList.toggle("active", item === button));
+      renderCourseList();
     });
 
     document.getElementById("term-filter-row")?.addEventListener("click", (event) => {
       const button = event.target.closest(".term-filter-pill");
       if (!button) return;
-      activeSemesterFilter = button.dataset.termFilter;
+      const term = button.dataset.termFilter;
+      // 点具体学期就是想排那个学期的课：课表一并切过去，
+      // 否则会出现“列表筛的是 SemB、课表停在 Sem A”，加课被学期隔离拦下
+      if (term !== "all" && term !== activeSemester) {
+        switchSemester(term);
+        return;
+      }
+      activeSemesterFilter = term;
       document.querySelectorAll("#term-filter-row .term-filter-pill").forEach((item) => item.classList.toggle("active", item === button));
       renderCourseList();
     });
@@ -1181,26 +1339,21 @@
     });
 
     listElement.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-code]");
+      const button = event.target.closest("button.add-course[data-code]");
       if (!button) return;
-      const row = button.closest(".course-row");
-      const sectionSelect = row?.querySelector("[data-quick-section]");
-      const tutorialSelect = row?.querySelector("[data-quick-tutorial]");
-      toggleCourse(button.dataset.code, sectionSelect?.value, tutorialSelect?.value);
+      toggleCourse(button.dataset.code, button.closest(".course-row")?.querySelector("[data-quick-section]")?.value);
     });
 
     listElement.addEventListener("change", (event) => {
-      const sectionSelect = event.target.closest("[data-quick-section]");
-      const tutorialSelect = event.target.closest("[data-quick-tutorial]");
-      const select = sectionSelect || tutorialSelect;
+      const select = event.target.closest("[data-quick-section], [data-quick-tutorial]");
       if (!select) return;
-      const code = sectionSelect ? select.dataset.quickSection : select.dataset.quickTutorial;
+      const code = select.dataset.code;
       if (!selections[code]) return;
       const course = courseByCode(code);
-      if (sectionSelect) {
+      if (select.hasAttribute("data-quick-section")) {
         selections[course.code] = selectionForPrimary(course, select.value);
       } else {
-        selections[course.code].tutorialCrn = select.value || null;
+        setCompanion(selections[course.code], splitFor(course).families, select.dataset.family, select.value);
       }
       renderAll();
       MSDS.showToast(`已切换 ${course.code} 班次`);
@@ -1215,9 +1368,20 @@
       if (select.dataset.kind === "primary") {
         selections[code] = selectionForPrimary(course, select.value);
       } else {
-        selections[code].tutorialCrn = select.value || null;
+        setCompanion(selections[code], splitFor(course).families, select.dataset.family, select.value);
       }
       renderAll();
+    });
+
+    // “已选”面板和课表上方的课程标签都带移除按钮，不必回到浏览列表找 ✓
+    selectedListElement.addEventListener("click", (event) => {
+      const button = event.target.closest("button.selected-course-remove[data-code]");
+      if (button) toggleCourse(button.dataset.code);
+    });
+
+    document.getElementById("selected-chips").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-code]");
+      if (button) toggleCourse(button.dataset.code);
     });
 
     document.getElementById("day-columns").addEventListener("click", (event) => {
@@ -1240,7 +1404,20 @@
       window.location.href = `course.html?code=${encodeURIComponent(block.dataset.eventCode)}`;
     });
 
-    document.getElementById("clear-selection").addEventListener("click", () => {
+    // 清空不可恢复，用两步确认：第一次点击进入“再点一次确认”，几秒内再点才真正清空。
+    // 不用原生 confirm：部分内嵌浏览器会拦截原生对话框，导致永远清不掉。
+    clearButton.addEventListener("click", () => {
+      if (!Object.keys(selections).length) {
+        disarmClear();
+        MSDS.showToast(MSDS.t("planner.clearEmpty"));
+        return;
+      }
+      if (!clearArmedTimer) {
+        clearButton.textContent = MSDS.t("planner.clearConfirm");
+        clearArmedTimer = setTimeout(disarmClear, 8000);
+        return;
+      }
+      disarmClear();
       selections = {};
       renderAll();
       MSDS.showToast("课表已清空");

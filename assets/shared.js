@@ -9,6 +9,7 @@
   const DEFAULT_PROGRAMME = "MSDS";
   const DAY_NAMES = { M: "周一", T: "周二", W: "周三", R: "周四", F: "周五", S: "周六", U: "周日" };
   let courseDataPromise;
+  let catalogue = null;
 
   // 评价等级 → 星级口碑分（0-5，未知为 null）
   const LEVEL_RATINGS = {
@@ -92,6 +93,7 @@
           reviews_loaded: false
         }))
       })).then((data) => {
+        catalogue = data;
         registerDataPhrases(data);
         translateDOM(document.body);
         return data;
@@ -103,12 +105,59 @@
     return courseDataPromise;
   }
 
+  const bundleFailures = new Set();
+
+  function programmeBundleUrl(programmeCode) {
+    return `data/bundles/${encodeURIComponent(programmeCode)}.json`;
+  }
+
+  // 排课台脚本一启动就调用，让项目打包文件与课程目录并行下载；
+  // 高延迟网络下逐课加载要排队十来轮，打包文件只需一轮
+  function preloadProgrammeBundle(programmeCode) {
+    if (!programmeCode) return;
+    const url = programmeBundleUrl(programmeCode);
+    if (bundleFailures.has(url)) return;
+    loadResource(url).catch(() => bundleFailures.add(url));
+  }
+
+  // 用项目打包文件填充课程；打包文件缺失或损坏时返回 false，由调用方退回逐课加载
+  async function hydrateFromBundle(data, programmeCode, courses, options) {
+    const url = programmeBundleUrl(programmeCode);
+    if (bundleFailures.has(url)) return false;
+    let bundle;
+    try {
+      bundle = await loadResource(url);
+    } catch (error) {
+      bundleFailures.add(url);
+      return false;
+    }
+    let hydrated = false;
+    for (const course of courses) {
+      const sections = bundle?.sections?.[course.code];
+      if (options.sections !== false && !course.sections_loaded && Array.isArray(sections)) {
+        course.eligible_sections = sections;
+        course.sections_loaded = true;
+        hydrated = true;
+      }
+      const review = bundle?.reviews?.[course.code];
+      if (options.reviews !== false && !course.reviews_loaded && review && typeof review === "object") {
+        course.recommendation = review;
+        course.reviews_loaded = true;
+        hydrated = true;
+      }
+    }
+    if (hydrated) options.onProgress?.(null);
+    return true;
+  }
+
   // Hydrate only the requested courses. Shared promises deduplicate overlapping selections.
   async function loadCourseDetails(codes, options = {}) {
     const data = await loadCourseData();
     const wanted = new Set(codes);
     const byCode = new Map(data.courses.map((course) => [course.code, course]));
     const selected = [...wanted].map((code) => byCode.get(code)).filter(Boolean);
+    // 有项目打包文件时先用一次请求带回整个项目的班次与评价，其余课程再逐课补齐
+    if (options.programme) await hydrateFromBundle(data, options.programme, selected, options);
     const jobs = [];
     for (const course of selected) {
       if (options.sections !== false && !course.sections_loaded) {
@@ -815,11 +864,104 @@
     });
   }
 
+  // ==================== 班次分类：主课 / 导修·实验 / 所属学期 ====================
+  // AIMS 班号惯例：T* 为导修（Tutorial）、L* 为实验/练习（Lab），与主课配套而非互斥；
+  // 旧数据里这类班次常带着课程学分，不能只靠“学分为 0”来判断
+  const COMPANION_RE = /^[TL]\d/;
+  const DAY_CODE_SET = new Set(Object.keys(DAY_NAMES));
+
+  function isCompanionSection(section) {
+    return Number(section?.credits) === 0 || COMPANION_RE.test(String(section?.section || "").trim());
+  }
+
+  // 班次所属学期：由 AIMS 上课日期的起始月份推断（SemA 8–12 月、SemB 1–5 月、Summer 6–7 月）
+  function sectionSemester(section) {
+    const match = String(section?.date || "").match(/^\d{2}\/(\d{2})\/\d{4}/);
+    if (!match) return "";
+    const month = Number(match[1]);
+    if (month >= 1 && month <= 5) return "SemB";
+    if (month >= 6 && month <= 7) return "Summer";
+    return "SemA";
+  }
+
+  // 一条班次记录的 day 可能是多天（如 "MF" = 周一+周五、"WR" = 周三+周四）：
+  // 拆成每天一份浅拷贝供课表使用，原始记录保持不变
+  function sectionDays(section) {
+    return [...String(section?.day || "")].filter((day) => DAY_CODE_SET.has(day));
+  }
+
+  function sectionMeetings(section) {
+    const days = sectionDays(section);
+    return days.length > 1 ? days.map((day) => ({ ...section, day })) : [section];
+  }
+
+  // 按学期拆分班次，返回 { primaries, companions, families, reference }：
+  // - primaries：可互斥的主课班次；companions：导修/实验班次，families 是它们的班号首字母（T 导修、L 实验）
+  // - reference：该学期没有收录班次，返回的是其他学期的班次，仅供参照
+  function splitSections(sections, semester) {
+    const list = Array.isArray(sections) ? sections : [];
+    const inTerm = semester ? list.filter((section) => sectionSemester(section) === semester) : [];
+    const scoped = inTerm.length ? inTerm : list;
+    const reference = Boolean(semester) && list.length > 0 && !inTerm.length;
+    let primaries = scoped.filter((section) => !isCompanionSection(section));
+    const companions = scoped.filter(isCompanionSection);
+    // 整门课只有导修类班号时（如 SS5841 全是 L*），它们就是这门课的主课
+    if (!primaries.length && companions.length) return { primaries: companions, companions: [], families: [], reference };
+    return { primaries, companions, families: companionFamilies(companions), reference };
+  }
+
+  function companionFamilies(companions) {
+    return [...new Set(companions.map((section) => String(section.section).trim().charAt(0).toUpperCase()))]
+      .sort((a, b) => Number(b === "T") - Number(a === "T") || a.localeCompare(b));
+  }
+
+  // 配套班的班族名称：T → Tutorial，L → 实验课
+  function companionLabel(family) {
+    return family === "L" ? "实验课" : family === "T" ? "Tutorial" : "导修";
+  }
+
+  const normalizeKey = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  // 班次“仅限”备注与当前项目的匹配度：3 = 明确写了本项目；2 = 无限制；0 = 限其他项目或写法认不出
+  // （AIMS 备注写法不统一，"MSc Prof Actg &Corp Governance" 这类缩写认不出时按 0 处理，不当作不合格）
+  function sectionProgrammeScore(section, programmeCode) {
+    const restricted = sectionRestrictedProgrammes(section);
+    if (!restricted.length) return 2;
+    const programme = (catalogue?.programmes || []).find((item) => item.code === programmeCode);
+    const code = normalizeKey(programmeCode);
+    const name = normalizeKey(programme?.name_en);
+    const tokens = restricted.flatMap((value) => String(value).split(/[,，、;；/]/)).map(normalizeKey).filter(Boolean);
+    // MSDS1、LLM3-P1 这类带后缀的代码也算本项目；后接字母的（MSAI → MSAIFS）不算
+    if (code.length >= 3 && tokens.some((token) => token === code || (token.startsWith(code) && /^[\d-]/.test(token.slice(code.length))))) return 3;
+    if (name.length > 4 && tokens.includes(name)) return 3;
+    return 0;
+  }
+
+  // 已选课程涉及的全部班次键（主课 + 各族配套班）
+  function selectionKeys(selection) {
+    if (!selection) return [];
+    return [selection.primaryCrn, selection.tutorialCrn, ...(Array.isArray(selection.extraCrns) ? selection.extraCrns : [])]
+      .filter((key) => key !== null && key !== undefined && key !== "")
+      .map(String);
+  }
+
+  // 给主课配一套默认的配套班（按班族返回）：数字后缀相同优先（C61 → L61），否则取该班族的第一个
+  function pickCompanions(primary, companions) {
+    const picked = {};
+    companionFamilies(companions).forEach((family) => {
+      const members = uniqueByKey(companions.filter((section) => String(section.section).trim().charAt(0).toUpperCase() === family));
+      const suffix = primary?.section?.match(/(\d+)$/)?.[1];
+      picked[family] = (suffix ? members.find((item) => item.section.match(/(\d+)$/)?.[1] === suffix) : null) || members[0] || null;
+    });
+    return picked;
+  }
+
   function pickTutorial(primary, tutorials) {
     if (!tutorials.length) return null;
     const suffix = primary?.section?.match(/(\d+)$/)?.[1];
     if (suffix) {
-      const exact = tutorials.find((item) => item.section.endsWith(suffix));
+      const exact = tutorials.find((item) => item.section.match(/(\d+)$/)?.[1] === suffix)
+        || tutorials.find((item) => item.section.endsWith(suffix));
       if (exact) return exact;
       const family = tutorials.find((item) => item.section.slice(1, 2) === primary.section.slice(1, 2));
       if (family) return family;
@@ -827,14 +969,23 @@
     return tutorials[0];
   }
 
-  function makeDefaultSelection(course) {
-    const primaries = uniqueByKey(course.eligible_sections.filter((section) => Number(section.credits) > 0));
-    const tutorials = uniqueByKey(course.eligible_sections.filter((section) => Number(section.credits) === 0));
-    const primary = primaries[0] || course.eligible_sections[0];
-    const tutorial = pickTutorial(primary, tutorials);
+  // 默认选择：主课优先取“仅限”里写明本项目或无限制的班次，再配上同后缀的导修/实验班
+  function makeDefaultSelection(course, semester, programmeCode) {
+    const { primaries, companions } = splitSections(course?.eligible_sections, semester);
+    const unique = uniqueByKey(primaries);
+    let primary = unique[0];
+    let best = -1;
+    for (const section of unique) {
+      const score = sectionProgrammeScore(section, programmeCode);
+      if (score > best) { primary = section; best = score; }
+    }
+    const picked = pickCompanions(primary, uniqueByKey(companions));
+    const keys = Object.values(picked).filter(Boolean).map(sectionKey);
     return {
       primaryCrn: primary ? sectionKey(primary) : null,
-      tutorialCrn: tutorial ? sectionKey(tutorial) : null
+      // 兼容旧存储：第一族配套班仍写在 tutorialCrn，其余班族放 extraCrns
+      tutorialCrn: keys.length ? keys[0] : null,
+      extraCrns: keys.slice(1)
     };
   }
 
@@ -1098,10 +1249,26 @@
     "班次仍在加载，请稍后重试": "Sections are still loading. Please try again shortly.",
     "课程目录加载失败，请检查网络。": "The course catalogue could not be loaded. Please check your connection.",
     "课程目录已就绪，正在加载当前列表的评价…": "Course catalogue ready. Loading reviews for the listed courses…",
-    "部分评价加载失败。": "Some reviews could not be loaded."
+    "部分评价加载失败。": "Some reviews could not be loaded.",
+    "以下为参照，实际时段以 AIMS 为准": "shown for reference only; confirm times in AIMS",
+    "移除": "Remove",
+    "从课表移除": "Remove from timetable",
+    "时间待定": "Time TBA",
+    "SemA 参考": "SemA reference",
+    "SemB 参考": "SemB reference",
+    "Summer 参考": "Summer reference",
+    "仅限：": "Restricted to: ",
+    "实验课": "Lab",
+    "导修": "Tutorial",
+    "当前班次仅限：": "This section is restricted to: ",
+    "（未写明对本项目开放，请以 AIMS 为准）": " (not listed for your programme; confirm in AIMS)",
+    "已满": "Full",
+    "移除 ": "Remove ",
+    "未收录 ": "No sections recorded for ",
+    " 班次": " sections",
   });
   // 子串级安全替换词（班次/时间等组合文本用，避免误译内容区）
-  const EN_PARTIAL_KEYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日", "学分", "仅限：", "个主课班次", "暂无评分", "暂无评价", "已加入课表", "查看详情", "课程详情 PDF", "下载 PDF", "查看", "官方项目介绍", "官方大纲 PDF ↗", "已切换至", "已切换到", "条评价", "门课程", "个班次", "第 ", " 页", "硕士项目数据筹备中", "课程数据待补充", "选修课（", "核心课（", "）", "课程名称与课表一致", "数据读取失败："];
+  const EN_PARTIAL_KEYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日", "学分", "仅限：", "个主课班次", "暂无评分", "暂无评价", "已加入课表", "查看详情", "课程详情 PDF", "下载 PDF", "查看", "官方项目介绍", "官方大纲 PDF ↗", "已切换至", "已切换到", "条评价", "门课程", "个班次", "第 ", " 页", "硕士项目数据筹备中", "课程数据待补充", "选修课（", "核心课（", "）", "课程名称与课表一致", "数据读取失败：", " 或 ", "SemA 参考", "SemB 参考", "Summer 参考", "实验课", "已满", "未收录 ", " 班次", "非网页注册", "当前班次仅限：", "（未写明对本项目开放，请以 AIMS 为准）", "课表快照", "数据采集自 CityU AIMS 系统。名额和注册状态会变化，请以 CityU 系统为准", "项目介绍"];
   let EN_PARTIAL_RE = null;
   let EN_NAME_RE = null;
   function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -1295,6 +1462,8 @@
       "empty.timetable.desc": "班次可在「已选」中切换",
       "empty.unscheduled.title": "已加入的课程没有固定时段",
       "timetable.unscheduled.note": "未排入课表（无固定上课时段）：",
+      "planner.clearEmpty": "当前学期还没有已选课程",
+      "planner.clearConfirm": "再点一次确认清空",
       "selected.nosection": "无可选班次，该课程不排入课表",
       "course.detail.title": "课程详情",
       "syllabus.title": "详细课程介绍",
@@ -1418,6 +1587,8 @@
       "empty.timetable.desc": "班次可在「已選」中切換",
       "empty.unscheduled.title": "已加入的課程沒有固定時段",
       "timetable.unscheduled.note": "未排入課表（無固定上課時段）：",
+      "planner.clearEmpty": "當前學期還沒有已選課程",
+      "planner.clearConfirm": "再點一次確認清空",
       "selected.nosection": "無可選班次，該課程不排入課表",
       "course.detail.title": "課程詳情",
       "syllabus.title": "詳細課程介紹",
@@ -1540,6 +1711,8 @@
       "empty.timetable.desc": "Switch sections in \"Selected\" tab",
       "empty.unscheduled.title": "Selected courses have no fixed time slot",
       "timetable.unscheduled.note": "Not on the timetable (no fixed time slot): ",
+      "planner.clearEmpty": "No selected courses in this term yet",
+      "planner.clearConfirm": "Click again to clear",
       "selected.nosection": "No sections available; not placed on the timetable",
       "course.detail.title": "Course Detail",
       "syllabus.title": "Course Syllabus",
@@ -1670,28 +1843,29 @@
   }
 
   function initUpdateNotice() {
+    const noticeKey = "cityu-schedule-update-v201";
     try {
-      if (localStorage.getItem("cityu-schedule-update-20261104-v200") === "dismissed") return;
+      if (localStorage.getItem(noticeKey) === "dismissed") return;
     } catch (e) { /* localStorage 不可用时仍显示通知 */ }
     const lang = getStoredLang();
     const isEn = lang === "en";
-    const zhTitle = "Semester B 课程更新 · v2.0.0（11/4）";
-    const zhBody = "已对照 2026-11-04 AIMS 快照复核计算学院、数据科学系和生物统计学系的 58 门课程、124 条 Semester B 班次，修正 CRN、注册资格及候补剩余名额标注，新增 BIOS6908。全站现有 68 个项目、1,119 门课程，其中 619 门带 AIMS 班次。名额为快照采集时状态，请以 AIMS 最新信息为准。";
+    const zhTitle = "排课台更新 · v2.0.1";
+    const zhBody = "课程加载更快，班次按学期显示，未收录的学期会标明参考班次。课表支持周日与晚间班次，桌面端可直接下载 PDF。";
     const notice = document.createElement("div");
     notice.className = "update-notice";
     notice.setAttribute("role", "status");
     notice.innerHTML =
       '<div class="update-notice-body">' +
-        '<strong>' + (isEn ? "Semester B Course Update — v2.0.0 (Nov 4)" : T(zhTitle)) + '</strong>' +
+        '<strong>' + (isEn ? "Timetable Planner Update · v2.0.1" : T(zhTitle)) + '</strong>' +
         '<span>' + (isEn
-          ? "Verified 58 courses and 124 Semester B sections across Computer Science, Data Science and Biostatistics against the Nov 4, 2026 AIMS snapshots. Corrected CRNs, programme eligibility and waitlist-availability labels; added BIOS6908. The site now covers 68 programmes and 1,119 courses, including 619 with AIMS sections. Availability reflects the snapshot; consult AIMS for the latest status."
+          ? "Courses load faster, and sections are grouped by term. Sections shown for reference are labelled. The timetable supports Sunday and evening classes, and PDF downloads are available on desktop."
           : T(zhBody)) +
         '</span>' +
       '</div>' +
       '<button class="update-notice-close" type="button" aria-label="' + (isEn ? "Dismiss" : "关闭") + '">&times;</button>';
     notice.querySelector(".update-notice-close").addEventListener("click", () => {
       notice.remove();
-      try { localStorage.setItem("cityu-schedule-update-20261104-v200", "dismissed"); } catch (e) { /* ignore */ }
+      try { localStorage.setItem(noticeKey, "dismissed"); } catch (e) { /* ignore */ }
     });
     document.body.prepend(notice);
   }
@@ -1730,6 +1904,16 @@
     findSection,
     formatSection,
     sectionRestrictedProgrammes,
+    splitSections,
+    sectionSemester,
+    isCompanionSection,
+    sectionDays,
+    sectionMeetings,
+    companionLabel,
+    sectionProgrammeScore,
+    selectionKeys,
+    pickCompanions,
+    preloadProgrammeBundle,
     getUserKey,
     isAdminLoggedIn,
     adminLogin,

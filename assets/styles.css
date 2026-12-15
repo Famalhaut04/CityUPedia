@@ -757,7 +757,7 @@ body {
 
 .planner-shell {
   display: grid;
-  grid-template-columns: 350px minmax(760px, 1fr);
+  grid-template-columns: 350px minmax(0, 1fr);
   width: min(1520px, calc(100% - 40px));
   min-height: 760px;
   margin: 0 auto 52px;
@@ -1593,7 +1593,8 @@ body {
   min-height: 82px;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
   padding: 14px 20px;
   border-bottom: 1px solid var(--hairline);
 }
@@ -1650,8 +1651,11 @@ body {
 
 .toolbar-actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .selected-chips {
@@ -1842,9 +1846,9 @@ body {
 .timetable {
   position: relative;
   display: grid;
-  grid-template-columns: 60px repeat(6, minmax(132px, 1fr));
-  grid-template-rows: 52px calc(13 * var(--hour-height));
-  min-width: 900px;
+  grid-template-columns: 60px repeat(6, minmax(104px, 1fr));
+  grid-template-rows: 52px calc(14 * var(--hour-height));
+  min-width: 700px;
 }
 
 .timetable-corner,
@@ -1884,7 +1888,8 @@ body {
   font-weight: 800;
 }
 
-.day-heading[data-day="S"] strong {
+.day-heading[data-day="S"] strong,
+.day-heading[data-day="U"] strong {
   color: var(--primary);
 }
 
@@ -1917,12 +1922,12 @@ body {
   display: grid;
   grid-column: 2 / 8;
   grid-row: 2;
-  grid-template-columns: repeat(6, minmax(132px, 1fr));
+  grid-template-columns: repeat(6, minmax(104px, 1fr));
 }
 
 .day-column {
   position: relative;
-  height: calc(13 * var(--hour-height));
+  height: calc(14 * var(--hour-height));
   border-right: 1px solid var(--hairline);
   background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--hairline) 1px);
   background-size: 100% var(--hour-height);
@@ -5488,4 +5493,63 @@ body {
   .guide-page-body {
     padding: 0 16px 32px;
   }
+}
+
+/* ---------------- 排课修复：按需显示的周日、班次说明、移除按钮、参照班次 ---------------- */
+/* .day-heading / .day-filter-pill 自带 display，会盖掉 hidden 属性的默认隐藏 */
+.day-heading[hidden],
+.day-filter-pill[hidden] {
+  display: none;
+}
+
+/* 下拉框太窄会把“仅限：…”截掉，当前班次的完整说明单独一行 */
+.section-note {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.section-note.is-warn {
+  color: #d97706;
+}
+
+.selected-course-remove {
+  flex-shrink: 0;
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.selected-course-remove:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.selected-chip a {
+  padding-right: 4px;
+}
+
+/* 不属于当前课表学期的参照班次（该学期未收录班次时展示） */
+.course-event.is-reference {
+  border-style: dashed;
+  opacity: 0.82;
+}
+
+.event-reference {
+  display: block;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  opacity: 0.8;
 }

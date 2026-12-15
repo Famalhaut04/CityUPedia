@@ -1,6 +1,6 @@
 # CityU Pedia · 城大百科
 
-> **当前版本：2.0.0（CityUPedia 2.0.0）**
+> **当前版本：2.0.1（CityUPedia 2.0.1）**
 > 全校八大学院接入：新增商学院、人文社会科学院、理学院、生物医学院、赛马会动物医学及生命科学院、创意媒体学院、能源及环境学院、法律学院共 47 个官方硕士项目，全部逐项目对照城大官方 2026/27 授课式研究生目录核对。1.4.2 对照官方课程页逐课复核（剔除 282 门不开设课程、对齐 82 门开课学期、回填 16 门班次、1,088 门接入「课程详情 PDF」直链）；1.5.1 对照官方**项目页**复核各专业学科名单（新增 19 门、修正 28 条归属，全站 68 项目 / 1,119 门，其中 619 门带 AIMS 班次；1.5.3 依据 AIMS 2026-11-04 Semester B 课表快照回填计算学院 33 门课的 SemB 班次 76 条；1.5.4 依据同日 AIMS 快照回填数据科学系 19 门课的 SemB 班次 33 条；1.5.5 回填生物统计学系 6 门课的 SemB 班次 15 条，新增 BIOS6908）。**1.5.0 起全站界面支持三语下拉切换：简体中文 / 繁體中文 / English**；1.5.1 新增「城大攻略」入口（内容筹备中）。
 > 完整的版本变更记录请查看 [更新日志（CHANGELOG.md）](CHANGELOG.md)。
 
@@ -90,10 +90,12 @@ python -m http.server 8090
 │   ├── planner.js             # 项目切换、课程筛选、课表规划逻辑
 │   ├── course.js              # 课程详情渲染逻辑
 │   ├── syllabus.js            # 课程文件与翻译渲染逻辑
-│   ├── cssa-logo.png          # CSSA 官方 Logo
+│   ├── cssa-logo.png          # CSSA 官方 Logo（原图）
+│   ├── cssa-logo-144.png      # 页面实际加载的 Logo（144 px）
 │   └── course-pages/          # 课程英文原文页图
 ├── data/
 │   ├── courses/index.json     # 多项目注册表、学期和课程索引
+│   ├── bundles/               # 按项目打包的班次与评价（由 tools 生成，勿手改）
 │   ├── course-documents/      # PDF 映射、页图索引与逐页中文翻译
 │   ├── sections/              # 各课程班次数据
 │   ├── reviews/               # 各课程评价摘要
@@ -101,7 +103,9 @@ python -m http.server 8090
 │   └── sources.json           # 评价来源及原文链接
 ├── docs/                      # 课程官方 PDF 资料（按课程代码命名）
 └── tools/
-    └── build-web-course-images.mjs # 课程页图生成工具
+    ├── build-web-course-images.mjs # 课程页图生成工具
+    ├── build-programme-bundles.mjs # 项目打包文件生成工具（更新班次/评价后运行）
+    └── test-progressive-loading.cjs # 加载与排课回归测试（node --test）
 ```
 
 ## 发布

@@ -124,9 +124,12 @@
       return;
     }
     empty.hidden = true;
+    // 有评价的课程排在前面，其余按课程代码；同一院系里大部分课没有评价，避免首屏全是“暂无评分”
+    const rank = (course) => (groupedReviews[String(course.code)]?.length ? 2 : 0)
+      + (course.recommendation && course.recommendation.level !== "unknown" ? 1 : 0);
     container.innerHTML = courses
       .slice()
-      .sort((a, b) => String(a.code).localeCompare(String(b.code)))
+      .sort((a, b) => rank(b) - rank(a) || String(a.code).localeCompare(String(b.code)))
       .map((course) => courseCard(course, groupedReviews[String(course.code)] || []))
       .join("");
     // 绑定点击：直接跳转到课程详情页
@@ -289,8 +292,14 @@
             deptSelect.dispatchEvent(new Event("change"));
           }
         });
-        // 先填充默认学院（首个学院），触发系下拉填充
+        // 默认学院与院系：优先同学当前排课项目所在的院系，否则取列表第一个
+        const current = (data.programmes || []).find((p) => p.code === MSDS.getStoredProgramme?.());
+        const homeCollege = current && hierarchy.has(current.college) ? current.college : null;
+        if (homeCollege) collegeSelect.value = homeCollege;
         fillDepartmentSelect(hierarchy, collegeSelect.value);
+        if (homeCollege && deptSelect && hierarchy.get(homeCollege).has(current.department)) {
+          deptSelect.value = current.department;
+        }
         if (deptSelect && deptSelect.options.length) {
           deptSelect.dispatchEvent(new Event("change"));
         }
