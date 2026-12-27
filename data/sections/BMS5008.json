@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "crn": "12755",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "100",
+  "capacity": "100",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "15:00 - 16:50",
+  "building": "BOC",
+  "room": "LT401",
+  "instructor": "ZHANG Liang, ZHANG Jilin, YAN Jian",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSHSB, MSHSM1"
+  ]
+ },
+ {
+  "crn": "14635",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "15:00 - 16:50",
+  "building": "BOC",
+  "room": "LT401",
+  "instructor": "YAN Jian, ZHANG Jilin, ZHANG Liang",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ },
+ {
+  "crn": "12756",
+  "section": "T01",
+  "credits": 0,
+  "web": "Y",
+  "available": "100",
+  "capacity": "100",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "17:00 - 17:50",
+  "building": "BOC",
+  "room": "LT401",
+  "instructor": "ZHANG Liang, ZHANG Jilin, YAN Jian",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSHSB, MSHSM1"
+  ]
+ },
+ {
+  "crn": "14636",
+  "section": "TA1",
+  "credits": 0,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "17:00 - 17:50",
+  "building": "BOC",
+  "room": "LT401",
+  "instructor": "YAN Jian, ZHANG Jilin, ZHANG Liang",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ }
+]

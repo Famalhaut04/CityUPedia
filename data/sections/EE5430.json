@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "15130",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "202",
+  "capacity": "202",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-2",
+  "instructor": "CHEN Mu Ku",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEEE, MSEEEBM, MSEEEIR, MSEIE2, MSEIEBM2, MSEIEIR2, MSMIT1, MSMITBM2, MSMITIR2"
+  ]
+ },
+ {
+  "crn": "13263",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "18",
+  "capacity": "18",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-2",
+  "instructor": "CHEN Mu Ku",
+  "medium": "English",
+  "notes": [
+   "only for Programme: EE2/C, EE2/M, EE2/P"
+  ]
+ }
+]

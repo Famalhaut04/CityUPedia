@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "crn": "15066",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "84",
+  "capacity": "100",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-18",
+  "instructor": "LI Xin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP2"
+  ]
+ },
+ {
+  "crn": "15067",
+  "section": "CP2",
+  "credits": 3,
+  "web": "Y",
+  "available": "15",
+  "capacity": "60",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-18",
+  "instructor": "LI Xin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCM2",
+   "not for Cohort: 2021, 2022"
+  ]
+ },
+ {
+  "crn": "15068",
+  "section": "CQ1",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-18",
+  "instructor": "LI Xin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM",
+   "only for Cohort: 2023, 2024, 2025"
+  ]
+ }
+]

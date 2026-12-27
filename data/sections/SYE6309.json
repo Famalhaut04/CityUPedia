@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "15601",
+  "section": "C02",
+  "credits": 3,
+  "web": "Y",
+  "available": "60",
+  "capacity": "60",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "CHOW Andy",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSSM"
+  ]
+ },
+ {
+  "crn": "15602",
+  "section": "C03",
+  "credits": 3,
+  "web": "Y",
+  "available": "80",
+  "capacity": "80",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "CHOW Andy",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

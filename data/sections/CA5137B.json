@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "14444",
+  "section": "S01",
+  "credits": 9,
+  "web": "N",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "14:00 - 16:50",
+  "building": "YEUNG",
+  "room": "P5711",
+  "instructor": "HU Yu, YANG Juncheng Tony",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP1, MUDP2"
+  ]
+ },
+ {
+  "crn": "14444",
+  "section": "S01",
+  "credits": 9,
+  "web": "N",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "14:00 - 19:50",
+  "building": "YEUNG",
+  "room": "P5711",
+  "instructor": "HU Yu, YANG Juncheng Tony",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP1, MUDP2"
+  ]
+ }
+]

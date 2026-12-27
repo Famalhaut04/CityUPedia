@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "crn": "13795",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 20:50",
+  "building": "LI",
+  "room": "3610",
+  "instructor": "ZHANG Ruiqin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSPDMQT"
+  ]
+ },
+ {
+  "crn": "14660",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "25",
+  "capacity": "25",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 20:50",
+  "building": "LI",
+  "room": "3610",
+  "instructor": "ZHANG Ruiqin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ },
+ {
+  "crn": "13798",
+  "section": "L61",
+  "credits": 0,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "21:00 - 21:50",
+  "building": "LI",
+  "room": "3610",
+  "instructor": "ZHANG Ruiqin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSPDMQT"
+  ]
+ },
+ {
+  "crn": "14661",
+  "section": "LP1",
+  "credits": 0,
+  "web": "Y",
+  "available": "25",
+  "capacity": "25",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "21:00 - 21:50",
+  "building": "LI",
+  "room": "3610",
+  "instructor": "ZHANG Ruiqin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ }
+]

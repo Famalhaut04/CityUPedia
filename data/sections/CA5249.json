@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "crn": "12863",
+  "section": "CP1",
+  "credits": 3,
+  "web": "N",
+  "available": "Full",
+  "capacity": "71",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-7",
+  "instructor": "SUN Yongjun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCAE1",
+   "only for Stream: BES"
+  ]
+ },
+ {
+  "crn": "13656",
+  "section": "CQ1",
+  "credits": 3,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-7",
+  "instructor": "SUN Yongjun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSSDS1"
+  ]
+ },
+ {
+  "crn": "15177",
+  "section": "CR1",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-7",
+  "instructor": "SUN Yongjun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP2",
+   "only for Cohort: 2026"
+  ]
+ }
+]

@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "13219",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "65",
+  "capacity": "65",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "G4702",
+  "instructor": "ZHANG Jiachen",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSBME0, MSBME1"
+  ]
+ }
+]

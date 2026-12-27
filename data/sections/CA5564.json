@@ -1,1 +1,22 @@
-[]
+[
+ {
+  "crn": "15079",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "199",
+  "capacity": "200",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "BOC",
+  "room": "LT401",
+  "instructor": "HU Songhua",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCM2, MUDP2",
+   "not for Stream: CPM",
+   "only for Cohort: 2026"
+  ]
+ }
+]

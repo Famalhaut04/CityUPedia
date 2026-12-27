@@ -142,5 +142,113 @@
     "notes": [
       "only for Programme: MSFE"
     ]
+  },
+  {
+    "crn": "10605",
+    "section": "S01",
+    "credits": 3,
+    "web": "Y",
+    "available": "10",
+    "capacity": "10",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "M",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1610",
+    "instructor": "LIU Will",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCBDA2, MSCBDA3, MSCOSCM"
+    ]
+  },
+  {
+    "crn": "15315",
+    "section": "S02",
+    "credits": 3,
+    "web": "Y",
+    "available": "85",
+    "capacity": "85",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "12:00 - 14:50",
+    "building": "BOC",
+    "room": "LT401",
+    "instructor": "LIU Will",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAE"
+    ]
+  },
+  {
+    "crn": "13251",
+    "section": "SA1",
+    "credits": 3,
+    "web": "Y",
+    "available": "38",
+    "capacity": "38",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "M",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1610",
+    "instructor": "LIU Will",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAE"
+    ]
+  },
+  {
+    "crn": "13252",
+    "section": "SB1",
+    "credits": 3,
+    "web": "Y",
+    "available": "20",
+    "capacity": "20",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "M",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1610",
+    "instructor": "LIU Will",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MAIA"
+    ]
+  },
+  {
+    "crn": "14078",
+    "section": "SC1",
+    "credits": 3,
+    "web": "N",
+    "available": "7",
+    "capacity": "7",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "M",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1610",
+    "instructor": "LIU Will",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCIE, MSCIEBM, MSEEE, MSEEEBM, MSEIE2, MSEIEBM2, MSMIT1, MSMITBM2"
+    ]
+  },
+  {
+    "crn": "14079",
+    "section": "SD1",
+    "credits": 3,
+    "web": "Y",
+    "available": "10",
+    "capacity": "10",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "M",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1610",
+    "instructor": "LIU Will",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSBISB"
+    ]
   }
 ]

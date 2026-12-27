@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "10450",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "29",
+  "capacity": "90",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "1614",
+  "instructor": "WANG Qian-Cheng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP2"
+  ]
+ },
+ {
+  "crn": "10575",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "1614",
+  "instructor": "WANG Qian-Cheng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: CA2/M, CA2/P"
+  ]
+ },
+ {
+  "crn": "13655",
+  "section": "CC1",
+  "credits": 3,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "1614",
+  "instructor": "WANG Qian-Cheng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSSDS1"
+  ]
+ }
+]

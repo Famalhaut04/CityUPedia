@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "12764",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "142",
+  "capacity": "143",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "YUEN Shiu Yin K.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCIE, MSCIEBM, MSCIEIR, MSEIE2, MSEIEBM2, MSEIEIR2, MSMIT1, MSMITBM2, MSMITIR2"
+  ]
+ },
+ {
+  "crn": "12765",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "12",
+  "capacity": "12",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "YUEN Shiu Yin K.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: EE2/C, EE2/M, EE2/P"
+  ]
+ },
+ {
+  "crn": "15289",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "YUEN Shiu Yin K.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

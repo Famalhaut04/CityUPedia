@@ -1,1 +1,40 @@
-[]
+[
+ {
+  "crn": "11543",
+  "section": "C61",
+  "credits": 3,
+  "web": "N",
+  "available": "88",
+  "capacity": "180",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 20:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "LI Wen Jung, GUO Xiaoyu",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSME1",
+   "only for Stream: ROBS"
+  ]
+ },
+ {
+  "crn": "11544",
+  "section": "T61",
+  "credits": 0,
+  "web": "N",
+  "available": "88",
+  "capacity": "180",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "21:00 - 21:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "LI Wen Jung, GUO Xiaoyu",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSME1",
+   "only for Stream: ROBS"
+  ]
+ }
+]

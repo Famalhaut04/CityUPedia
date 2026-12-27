@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "13747",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "15",
+  "capacity": "15",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "MMW",
+  "room": "3420",
+  "instructor": "LIU Yingxia",
+  "medium": "English",
+  "notes": [
+   "only for Programme: ENGD, MSEM1"
+  ]
+ },
+ {
+  "crn": "13748",
+  "section": "C62",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "140",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "MMW",
+  "room": "3420",
+  "instructor": "LIU Yingxia",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSSM"
+  ]
+ }
+]

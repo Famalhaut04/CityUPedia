@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "crn": "13182",
+  "section": "S61",
+  "credits": 3,
+  "web": "N",
+  "available": "26",
+  "capacity": "180",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "2510",
+  "instructor": "CHOI Tina",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSVC"
+  ]
+ },
+ {
+  "crn": "13182",
+  "section": "S61",
+  "credits": 3,
+  "web": "N",
+  "available": "26",
+  "capacity": "180",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "2510",
+  "instructor": "CHOI Tina",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSVC"
+  ]
+ },
+ {
+  "crn": "14965",
+  "section": "SP1",
+  "credits": 3,
+  "web": "N",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "2510",
+  "instructor": "CHOI Tina",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ },
+ {
+  "crn": "14965",
+  "section": "SP1",
+  "credits": 3,
+  "web": "N",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "2510",
+  "instructor": "CHOI Tina",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

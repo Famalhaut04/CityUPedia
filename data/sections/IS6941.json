@@ -1,1 +1,92 @@
-[]
+[
+ {
+  "crn": "12176",
+  "section": "S01",
+  "credits": 3,
+  "web": "Y",
+  "available": "74",
+  "capacity": "160",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "LAU Yiu Keung R.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
+  ]
+ },
+ {
+  "crn": "12177",
+  "section": "S61",
+  "credits": 3,
+  "web": "Y",
+  "available": "84",
+  "capacity": "170",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-5",
+  "instructor": "LAU Yiu Keung R.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
+  ]
+ },
+ {
+  "crn": "13920",
+  "section": "SA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "LAU Yiu Keung R.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEC4"
+  ]
+ },
+ {
+  "crn": "15105",
+  "section": "SA2",
+  "credits": 3,
+  "web": "Y",
+  "available": "2",
+  "capacity": "2",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "LAU Yiu Keung R.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAE"
+  ]
+ },
+ {
+  "crn": "13921",
+  "section": "SP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-5",
+  "instructor": "LAU Yiu Keung R.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEC4"
+  ]
+ }
+]

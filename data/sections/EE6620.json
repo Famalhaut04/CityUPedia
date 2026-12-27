@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "crn": "12477",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "103",
+  "capacity": "104",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "16:00 - 18:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "CHEN Jie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEEE, MSEEEBM, MSEEEIR, MSEIE2, MSEIEBM2, MSEIEIR2"
+  ]
+ },
+ {
+  "crn": "12478",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "39",
+  "capacity": "39",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "16:00 - 18:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "CHEN Jie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCIE, MSCIEBM, MSCIEIR, MSMIT1, MSMITBM2, MSMITIR2"
+  ]
+ },
+ {
+  "crn": "12479",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "12",
+  "capacity": "12",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "16:00 - 18:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "CHEN Jie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: EE2/C, EE2/M, EE2/P"
+  ]
+ },
+ {
+  "crn": "12480",
+  "section": "CC1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "16:00 - 18:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "CHEN Jie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEM1"
+  ]
+ }
+]

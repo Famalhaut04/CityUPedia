@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "11373",
+  "section": "D61",
+  "credits": 6,
+  "web": "N",
+  "available": "35",
+  "capacity": "35",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "",
+  "time": "",
+  "building": "",
+  "room": "",
+  "instructor": "GUO Xiaoyu",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSME1"
+  ]
+ }
+]

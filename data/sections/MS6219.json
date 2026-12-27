@@ -1,1 +1,182 @@
-[]
+[
+ {
+  "crn": "13318",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "65",
+  "capacity": "65",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "G600",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCBDA3"
+  ]
+ },
+ {
+  "crn": "14025",
+  "section": "C02",
+  "credits": 3,
+  "web": "Y",
+  "available": "72",
+  "capacity": "72",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "12:00 - 14:50",
+  "building": "YEUNG",
+  "room": "G7510",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCBDA3"
+  ]
+ },
+ {
+  "crn": "11454",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "70",
+  "capacity": "70",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "G7510",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCBDA3"
+  ]
+ },
+ {
+  "crn": "14020",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "3",
+  "capacity": "36",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "G600",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB"
+  ]
+ },
+ {
+  "crn": "15161",
+  "section": "CA2",
+  "credits": 3,
+  "web": "Y",
+  "available": "7",
+  "capacity": "7",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "G600",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEM1"
+  ]
+ },
+ {
+  "crn": "14026",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "7",
+  "capacity": "7",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "12:00 - 14:50",
+  "building": "YEUNG",
+  "room": "G7510",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCOSCM"
+  ]
+ },
+ {
+  "crn": "14027",
+  "section": "CB2",
+  "credits": 3,
+  "web": "Y",
+  "available": "2",
+  "capacity": "25",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "12:00 - 14:50",
+  "building": "YEUNG",
+  "room": "G7510",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB"
+  ]
+ },
+ {
+  "crn": "12774",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "3",
+  "capacity": "3",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "G7510",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCOSCM"
+  ]
+ },
+ {
+  "crn": "14024",
+  "section": "CP2",
+  "credits": 3,
+  "web": "Y",
+  "available": "1",
+  "capacity": "24",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "G7510",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB"
+  ]
+ },
+ {
+  "crn": "15162",
+  "section": "CP3",
+  "credits": 3,
+  "web": "Y",
+  "available": "3",
+  "capacity": "3",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "G7510",
+  "instructor": "DOU Baojun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEM1"
+  ]
+ }
+]

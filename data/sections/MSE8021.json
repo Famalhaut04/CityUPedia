@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "12776",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "79",
+  "capacity": "80",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "09:00 - 11:50",
+  "building": "YEUNG",
+  "room": "Y4302",
+  "instructor": "WU Zhaoxuan, YAO Zhixuan, ZHANG Jiali",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSE2/C, MSE2/M, MSE2/P, MSMEN2"
+  ]
+ }
+]

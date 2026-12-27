@@ -1,1 +1,110 @@
-[]
+[
+ {
+  "crn": "10623",
+  "section": "S01",
+  "credits": 3,
+  "web": "Y",
+  "available": "86",
+  "capacity": "140",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "09:00 - 11:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "SIA Choon Ling",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI"
+  ]
+ },
+ {
+  "crn": "10624",
+  "section": "S61",
+  "credits": 3,
+  "web": "Y",
+  "available": "95",
+  "capacity": "150",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "LAU",
+  "room": "LT-501",
+  "instructor": "SIA Choon Ling",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI"
+  ]
+ },
+ {
+  "crn": "12077",
+  "section": "SA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "50",
+  "capacity": "50",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "09:00 - 11:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "SIA Choon Ling",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEC4"
+  ]
+ },
+ {
+  "crn": "15104",
+  "section": "SA2",
+  "credits": 3,
+  "web": "N",
+  "available": "Full",
+  "capacity": "3",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "09:00 - 11:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "SIA Choon Ling",
+  "medium": "English",
+  "notes": [
+   "only for Programme: EXGP"
+  ]
+ },
+ {
+  "crn": "12076",
+  "section": "SP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "50",
+  "capacity": "50",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "LAU",
+  "room": "LT-501",
+  "instructor": "SIA Choon Ling",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEC4"
+  ]
+ },
+ {
+  "crn": "13345",
+  "section": "SP2",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "LAU",
+  "room": "LT-501",
+  "instructor": "SIA Choon Ling",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAIA"
+  ]
+ }
+]

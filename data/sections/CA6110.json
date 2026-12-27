@@ -1,1 +1,21 @@
-[]
+[
+ {
+  "crn": "14217",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "300",
+  "capacity": "300",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "12:00 - 14:50",
+  "building": "LI",
+  "room": "3505",
+  "instructor": "LU Weizhen J., LU Ping",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCAE1, MSCM2, MUDP1, MUDP2",
+   "not for Stream: BES"
+  ]
+ }
+]

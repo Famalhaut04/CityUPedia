@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "11832",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "109",
+  "capacity": "110",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "MMW",
+  "room": "3420",
+  "instructor": "LIU King Pui Louis",
+  "medium": "English",
+  "notes": [
+   "only for Programme: ENGD, MSEM1, SYE/P"
+  ]
+ },
+ {
+  "crn": "14946",
+  "section": "C63",
+  "credits": 3,
+  "web": "Y",
+  "available": "80",
+  "capacity": "80",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "MMW",
+  "room": "3420",
+  "instructor": "LIU King Pui Louis",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ },
+ {
+  "crn": "11797",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "MMW",
+  "room": "3420",
+  "instructor": "LIU King Pui Louis",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCIE, MSCIEBM, MSEEE, MSEEEBM, MSEIE2, MSEIEBM2, MSMIT1, MSMITBM2"
+  ]
+ }
+]

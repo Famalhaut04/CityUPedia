@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "12501",
+  "section": "C01",
+  "credits": 3,
+  "web": "N",
+  "available": "130",
+  "capacity": "130",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "09:00 - 12:50",
+  "building": "BOC",
+  "room": "R4057",
+  "instructor": "MING Wai Kit",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MPH"
+  ]
+ },
+ {
+  "crn": "12842",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "40",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "09:00 - 12:50",
+  "building": "BOC",
+  "room": "R4057",
+  "instructor": "MING Wai Kit",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCBIOS1"
+  ]
+ },
+ {
+  "crn": "15005",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "09:00 - 12:50",
+  "building": "BOC",
+  "room": "R4057",
+  "instructor": "MING Wai Kit",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

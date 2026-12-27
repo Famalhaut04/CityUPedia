@@ -1,1 +1,39 @@
-[]
+[
+ {
+  "crn": "13616",
+  "section": "C01",
+  "credits": 3,
+  "web": "N",
+  "available": "6",
+  "capacity": "86",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "DAN Chengyi, YANG Yong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSME1",
+   "only for Stream: MECL"
+  ]
+ },
+ {
+  "crn": "13617",
+  "section": "CA1",
+  "credits": 3,
+  "web": "N",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "DAN Chengyi, YANG Yong",
+  "medium": "English",
+  "notes": [
+   "only for Major: M.E., NRE"
+  ]
+ }
+]

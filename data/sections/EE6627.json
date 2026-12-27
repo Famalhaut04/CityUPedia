@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "15158",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "87",
+  "capacity": "87",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-16",
+  "instructor": "WANG Cheng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEEE, MSEEEBM, MSEEEIR, MSEIE2, MSEIEBM2, MSEIEIR2"
+  ]
+ },
+ {
+  "crn": "15159",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "33",
+  "capacity": "33",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-16",
+  "instructor": "WANG Cheng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCIE, MSCIEBM, MSCIEIR, MSMIT1, MSMITBM2, MSMITIR2"
+  ]
+ }
+]

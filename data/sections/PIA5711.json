@@ -1,1 +1,186 @@
-[]
+[
+ {
+  "crn": "15551",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "09:00 - 11:50",
+  "building": "CMC",
+  "room": "M5050",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAIS"
+  ]
+ },
+ {
+  "crn": "15564",
+  "section": "CA2",
+  "credits": 3,
+  "web": "Y",
+  "available": "40",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "09:00 - 11:50",
+  "building": "CMC",
+  "room": "M5050",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSSDS1"
+  ]
+ },
+ {
+  "crn": "15565",
+  "section": "CA3",
+  "credits": 3,
+  "web": "Y",
+  "available": "15",
+  "capacity": "15",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "09:00 - 11:50",
+  "building": "CMC",
+  "room": "M5050",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAPPM",
+   "only for Stream: GC"
+  ]
+ },
+ {
+  "crn": "15566",
+  "section": "CA4",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "09:00 - 11:50",
+  "building": "CMC",
+  "room": "M5050",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCAE1",
+   "only for Stream: BES"
+  ]
+ },
+ {
+  "crn": "15567",
+  "section": "CA5",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "09:00 - 11:50",
+  "building": "CMC",
+  "room": "M5050",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "13022",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "MMW",
+  "room": "2450",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAIS"
+  ]
+ },
+ {
+  "crn": "13024",
+  "section": "CQ1",
+  "credits": 3,
+  "web": "Y",
+  "available": "40",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "MMW",
+  "room": "2450",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSSDS1"
+  ]
+ },
+ {
+  "crn": "11890",
+  "section": "CX1",
+  "credits": 3,
+  "web": "Y",
+  "available": "12",
+  "capacity": "15",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "MMW",
+  "room": "2450",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAPPM",
+   "only for Stream: GC"
+  ]
+ },
+ {
+  "crn": "12613",
+  "section": "CY1",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "MMW",
+  "room": "2450",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCAE1",
+   "only for Stream: BES"
+  ]
+ },
+ {
+  "crn": "11889",
+  "section": "CZ1",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "MMW",
+  "room": "2450",
+  "instructor": "TBA PIA003",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ }
+]

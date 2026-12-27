@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "crn": "13231",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "100",
+  "capacity": "100",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 20:50",
+  "building": "YEUNG",
+  "room": "LT-9",
+  "instructor": "LIDSKY Peter V, AL CHALABI Ihsan",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSHSB, MSHSM1"
+  ]
+ },
+ {
+  "crn": "14637",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 20:50",
+  "building": "YEUNG",
+  "room": "LT-9",
+  "instructor": "AL CHALABI Ihsan, LIDSKY Peter V",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ },
+ {
+  "crn": "13232",
+  "section": "T61",
+  "credits": 0,
+  "web": "Y",
+  "available": "100",
+  "capacity": "100",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "21:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-9",
+  "instructor": "LIDSKY Peter V, AL CHALABI Ihsan",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSHSB, MSHSM1"
+  ]
+ },
+ {
+  "crn": "14638",
+  "section": "TP1",
+  "credits": 0,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "21:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-9",
+  "instructor": "AL CHALABI Ihsan, LIDSKY Peter V",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ }
+]

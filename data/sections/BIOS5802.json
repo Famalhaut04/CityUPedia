@@ -4,7 +4,7 @@
   "section": "C61",
   "credits": 3,
   "web": "Y",
-  "available": "14",
+  "available": "4",
   "capacity": "150",
   "date": "11/01/2027 - 17/04/2027",
   "day": "T",
@@ -14,8 +14,7 @@
   "instructor": "YANG Yi",
   "medium": "English",
   "notes": [
-   "only for Programme: MSCBIOS1",
-   "Waitlist Avail: 26"
+   "only for Programme: MSCBIOS1"
   ]
  },
  {
@@ -23,7 +22,7 @@
   "section": "C62",
   "credits": 3,
   "web": "Y",
-  "available": "0",
+  "available": "10",
   "capacity": "10",
   "date": "11/01/2027 - 17/04/2027",
   "day": "T",
@@ -33,9 +32,7 @@
   "instructor": "YANG Yi",
   "medium": "English",
   "notes": [
-   "only for Programme: BIOS2/C, BIOS2/P",
-   "Full",
-   "Waitlist Avail: 1"
+   "only for Programme: BIOS2/C, BIOS2/P"
   ]
  },
  {
@@ -51,6 +48,7 @@
   "building": "YEUNG",
   "room": "LT-17",
   "instructor": "YANG Yi",
-  "medium": "English"
+  "medium": "English",
+  "notes": []
  }
 ]

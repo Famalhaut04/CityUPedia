@@ -34,5 +34,96 @@
     "notes": [
       "only for Programme: MSc Electronic Commerce"
     ]
+  },
+  {
+    "crn": "13298",
+    "section": "S01",
+    "credits": 3,
+    "web": "Y",
+    "available": "106",
+    "capacity": "108",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "F",
+    "time": "12:00 - 14:50",
+    "building": "LI",
+    "room": "G600",
+    "instructor": "BANDYOPADHYAY R.",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
+    ]
+  },
+  {
+    "crn": "10622",
+    "section": "S61",
+    "credits": 3,
+    "web": "N",
+    "available": "97",
+    "capacity": "100",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "19:00 - 21:50",
+    "building": "LI",
+    "room": "G600",
+    "instructor": "BANDYOPADHYAY R.",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
+    ]
+  },
+  {
+    "crn": "15092",
+    "section": "SA1",
+    "credits": 3,
+    "web": "Y",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "F",
+    "time": "12:00 - 14:50",
+    "building": "LI",
+    "room": "G600",
+    "instructor": "BANDYOPADHYAY R.",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSEC4"
+    ]
+  },
+  {
+    "crn": "12794",
+    "section": "SP1",
+    "credits": 3,
+    "web": "Y",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "19:00 - 21:50",
+    "building": "LI",
+    "room": "G600",
+    "instructor": "BANDYOPADHYAY R.",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSEC4"
+    ]
+  },
+  {
+    "crn": "15580",
+    "section": "SP2",
+    "credits": 3,
+    "web": "N",
+    "available": "2",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "19:00 - 21:50",
+    "building": "LI",
+    "room": "G600",
+    "instructor": "BANDYOPADHYAY R.",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSBISA",
+      "only for Cohort: 2024, 2025"
+    ]
   }
 ]

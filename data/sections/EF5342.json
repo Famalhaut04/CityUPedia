@@ -52,5 +52,149 @@
     "notes": [
       "only for Programme: MSAE"
     ]
+  },
+  {
+    "crn": "12546",
+    "section": "S01",
+    "credits": 3,
+    "web": "Y",
+    "available": "82",
+    "capacity": "82",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1507",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSF, MSFE"
+    ]
+  },
+  {
+    "crn": "12829",
+    "section": "S02",
+    "credits": 3,
+    "web": "Y",
+    "available": "90",
+    "capacity": "90",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "W",
+    "time": "12:00 - 14:50",
+    "building": "BOC",
+    "room": "R4057",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAE"
+    ]
+  },
+  {
+    "crn": "14083",
+    "section": "S61",
+    "credits": 3,
+    "web": "Y",
+    "available": "85",
+    "capacity": "85",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "19:00 - 21:50",
+    "building": "LI",
+    "room": "1503",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSF, MSFE"
+    ]
+  },
+  {
+    "crn": "14085",
+    "section": "SA1",
+    "credits": 3,
+    "web": "Y",
+    "available": "10",
+    "capacity": "10",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1507",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MAGBM, MSBISA, MSBISB, MSCOSCM"
+    ]
+  },
+  {
+    "crn": "15870",
+    "section": "SA2",
+    "credits": 3,
+    "web": "Y",
+    "available": "10",
+    "capacity": "10",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "W",
+    "time": "12:00 - 14:50",
+    "building": "BOC",
+    "room": "R4057",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSF, MSFE"
+    ]
+  },
+  {
+    "crn": "11046",
+    "section": "SB1",
+    "credits": 3,
+    "web": "N",
+    "available": "8",
+    "capacity": "8",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "1507",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCIE, MSCIEBM, MSEEE, MSEEEBM, MSEIE2, MSEIEBM2, MSMIT1, MSMITBM2"
+    ]
+  },
+  {
+    "crn": "14084",
+    "section": "SP1",
+    "credits": 3,
+    "web": "Y",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "19:00 - 21:50",
+    "building": "LI",
+    "room": "1503",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAE"
+    ]
+  },
+  {
+    "crn": "10613",
+    "section": "SQ1",
+    "credits": 3,
+    "web": "Y",
+    "available": "10",
+    "capacity": "10",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "19:00 - 21:50",
+    "building": "LI",
+    "room": "1503",
+    "instructor": "LI Weikai",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MAIA"
+    ]
   }
 ]

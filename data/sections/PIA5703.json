@@ -1,1 +1,164 @@
-[]
+[
+ {
+  "crn": "10737",
+  "section": "CX1",
+  "credits": 3,
+  "web": "Y",
+  "available": "19",
+  "capacity": "220",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "18:30 - 20:20",
+  "building": "LI",
+  "room": "3505",
+  "instructor": "HUI Chi Man Eddie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "12159",
+  "section": "CY1",
+  "credits": 3,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "18:30 - 20:20",
+  "building": "LI",
+  "room": "3505",
+  "instructor": "HUI Chi Man Eddie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP1, MUDP2"
+  ]
+ },
+ {
+  "crn": "10102",
+  "section": "TX1",
+  "credits": 0,
+  "web": "Y",
+  "available": "7",
+  "capacity": "37",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "20:30 - 22:30",
+  "building": "YEUNG",
+  "room": "Y5-203",
+  "instructor": "HUI Chi Man Eddie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "10103",
+  "section": "TX2",
+  "credits": 0,
+  "web": "Y",
+  "available": "3",
+  "capacity": "37",
+  "date": "17/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "20:30 - 22:30",
+  "building": "YEUNG",
+  "room": "Y5-203",
+  "instructor": "HUI Chi Man Eddie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "11881",
+  "section": "TX3",
+  "credits": 0,
+  "web": "Y",
+  "available": "2",
+  "capacity": "37",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "20:30 - 22:20",
+  "building": "YEUNG",
+  "room": "Y5-205",
+  "instructor": "TBA PIA001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "12614",
+  "section": "TX4",
+  "credits": 0,
+  "web": "Y",
+  "available": "3",
+  "capacity": "37",
+  "date": "17/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "20:30 - 22:20",
+  "building": "YEUNG",
+  "room": "Y5-205",
+  "instructor": "TBA PIA001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "13054",
+  "section": "TX5",
+  "credits": 0,
+  "web": "Y",
+  "available": "2",
+  "capacity": "36",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "20:30 - 22:20",
+  "building": "YEUNG",
+  "room": "Y5-202",
+  "instructor": "TBA PIA001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "14940",
+  "section": "TX6",
+  "credits": 0,
+  "web": "Y",
+  "available": "2",
+  "capacity": "36",
+  "date": "17/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "20:30 - 22:20",
+  "building": "YEUNG",
+  "room": "Y5-202",
+  "instructor": "TBA PIA001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "12160",
+  "section": "TY1",
+  "credits": 0,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "20:00 - 22:50",
+  "building": "LI",
+  "room": "2413",
+  "instructor": "SZE Lap Ming S.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP1, MUDP2"
+  ]
+ }
+]

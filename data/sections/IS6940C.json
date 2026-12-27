@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "10627",
+  "section": "S61",
+  "credits": 3,
+  "web": "Y",
+  "available": "150",
+  "capacity": "150",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-2",
+  "instructor": "SUNG Wai Ki",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSBISA, MSBISB, MSDTTI"
+  ]
+ },
+ {
+  "crn": "11099",
+  "section": "SX1",
+  "credits": 3,
+  "web": "Y",
+  "available": "90",
+  "capacity": "90",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-2",
+  "instructor": "SUNG Wai Ki",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEC4"
+  ]
+ }
+]

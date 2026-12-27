@@ -1,1 +1,92 @@
-[]
+[
+ {
+  "crn": "15096",
+  "section": "S01",
+  "credits": 3,
+  "web": "Y",
+  "available": "34",
+  "capacity": "115",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "09:00 - 11:50",
+  "building": "LI",
+  "room": "1507",
+  "instructor": "CHAI Yidong, CAO Rui",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
+  ]
+ },
+ {
+  "crn": "15097",
+  "section": "S02",
+  "credits": 3,
+  "web": "Y",
+  "available": "72",
+  "capacity": "150",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "15:00 - 17:50",
+  "building": "LI",
+  "room": "1507",
+  "instructor": "CHAI Yidong, CAO Rui",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
+  ]
+ },
+ {
+  "crn": "13421",
+  "section": "S61",
+  "credits": 3,
+  "web": "Y",
+  "available": "67",
+  "capacity": "150",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "3505",
+  "instructor": "CHAI Yidong, CAO Rui",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
+  ]
+ },
+ {
+  "crn": "15098",
+  "section": "SA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "09:00 - 11:50",
+  "building": "LI",
+  "room": "1507",
+  "instructor": "CHAI Yidong, CAO Rui",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSMKT"
+  ]
+ },
+ {
+  "crn": "15099",
+  "section": "SA2",
+  "credits": 3,
+  "web": "Y",
+  "available": "8",
+  "capacity": "8",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "09:00 - 11:50",
+  "building": "LI",
+  "room": "1507",
+  "instructor": "CHAI Yidong, CAO Rui",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

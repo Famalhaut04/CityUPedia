@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "13314",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "120",
+  "capacity": "120",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-7",
+  "instructor": "LI Yangyang, MA Xintao, FAN Che, WANG Feng, WANG Chunxi",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSMEN2"
+  ]
+ }
+]

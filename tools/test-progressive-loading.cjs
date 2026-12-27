@@ -185,7 +185,7 @@ test('fast programme changes prioritize new requests and cannot repaint the old 
 test('full hydration preserves all course/section totals and corrected CRNs', async () => {
   const h=harness(),m=h.ctx.MSDS,data=await m.loadCourseData();
   await m.loadCourseDetails(data.courses.map(c=>c.code));
-  assert.equal(data.courses.filter(c=>c.eligible_sections.length).length,619);
+  assert.equal(data.courses.filter(c=>c.eligible_sections.length).length,732);
   for(const c of data.courses)assert.equal(c.eligible_sections.length,c.section_count,c.code);
   assert.equal(data.courses.find(c=>c.code==='CS6535').eligible_sections[0].crn,'11661');
 });
@@ -241,7 +241,7 @@ test('every programme bundle matches the per-course files and the programme cour
 
 test('sections split into lecture, tutorial/lab and semester', async () => {
   const h=harness(),m=h.ctx.MSDS,data=await m.loadCourseData();
-  await m.loadCourseDetails(['IS5411','SS5841','DSC6016','EF5042','PH5105','EE5436']);
+  await m.loadCourseDetails(['IS5411','SS5841','DSC6016','EF5042','CS6527','PH5105','EE5436']);
   const course=(code)=>data.courses.find(c=>c.code===code);
   const is5411=m.splitSections(course('IS5411').eligible_sections,'SemA');
   same(m.uniqueByKey(is5411.primaries).map(s=>s.section),['C61','C62']);
@@ -252,8 +252,9 @@ test('sections split into lecture, tutorial/lab and semester', async () => {
   const semB=m.splitSections(course('DSC6016').eligible_sections,'SemB');
   same(semA.primaries.map(s=>s.section+':'+s.day),['C61:M']);
   same(semB.primaries.map(s=>s.crn),['12158','13423']);
-  // EF5042 is tagged SemA+SemB but only Semester A sections were captured
-  assert.equal(m.splitSections(course('EF5042').eligible_sections,'SemB').reference,true);
+  // CS6527 is tagged SemA+SemB but has only Semester A sections; EF5042 now has SemB sections
+  assert.equal(m.splitSections(course('CS6527').eligible_sections,'SemB').reference,true);
+  assert.equal(m.splitSections(course('EF5042').eligible_sections,'SemB').reference,false);
   assert.equal(semB.reference,false);
   // multi-day codes expand per day without changing the stored rows
   const multi=course('PH5105').eligible_sections.find(s=>s.day.length>1);

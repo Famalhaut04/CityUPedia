@@ -17,5 +17,23 @@
       "only for Programme: MUDP2",
       "only for Cohort: 2023, 2024"
     ]
+  },
+  {
+    "crn": "12415",
+    "section": "D01",
+    "credits": 3,
+    "web": "Y",
+    "available": "57",
+    "capacity": "57",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "",
+    "time": "",
+    "building": "",
+    "room": "",
+    "instructor": "LI Xin, HU Yu",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MUDP2"
+    ]
   }
 ]

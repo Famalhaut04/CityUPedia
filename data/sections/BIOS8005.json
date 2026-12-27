@@ -1,1 +1,21 @@
-[]
+[
+ {
+  "crn": "12839",
+  "section": "S01",
+  "credits": 3,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "",
+  "time": "",
+  "building": "",
+  "room": "",
+  "instructor": "CHAN Ngai Hang",
+  "medium": "English",
+  "notes": [
+   "only for Programme: BIOS2/C, BIOS2/P",
+   "only for Degree: PHD"
+  ]
+ }
+]

@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "crn": "11324",
+  "section": "CP1",
+  "credits": 3,
+  "web": "N",
+  "available": "FULL",
+  "capacity": "61",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "B7701",
+  "instructor": "YIN Xianfei",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCM2",
+   "only for Stream: DCM"
+  ]
+ },
+ {
+  "crn": "14384",
+  "section": "CQ1",
+  "credits": 3,
+  "web": "Y",
+  "available": "21",
+  "capacity": "21",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "B7701",
+  "instructor": "YIN Xianfei",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP1, MUDP2"
+  ]
+ },
+ {
+  "crn": "14299",
+  "section": "CR1",
+  "credits": 3,
+  "web": "Y",
+  "available": "28",
+  "capacity": "28",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "B7701",
+  "instructor": "YIN Xianfei",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCAE1, MSCM2",
+   "only for Stream: CEG, CPM"
+  ]
+ }
+]

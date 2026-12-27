@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "14627",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "180",
+  "capacity": "180",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "HU Alice, ZHAO Shijun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSME1"
+  ]
+ },
+ {
+  "crn": "14664",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "3",
+  "capacity": "3",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "3508",
+  "instructor": "HU Alice, ZHAO Shijun",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

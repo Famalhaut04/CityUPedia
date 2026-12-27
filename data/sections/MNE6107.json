@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "14625",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "190",
+  "capacity": "190",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "10:00 - 12:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "FANG Qiyi",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSME1"
+  ]
+ }
+]

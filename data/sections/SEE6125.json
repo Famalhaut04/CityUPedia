@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "13344",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "17",
+  "capacity": "65",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "5012",
+  "instructor": "SHANG Jin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEGEV"
+  ]
+ },
+ {
+  "crn": "15283",
+  "section": "CP2",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "5012",
+  "instructor": "SHANG Jin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ },
+ {
+  "crn": "13909",
+  "section": "CP3",
+  "credits": 3,
+  "web": "Y",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 21:50",
+  "building": "LI",
+  "room": "5012",
+  "instructor": "SHANG Jin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSVC"
+  ]
+ }
+]

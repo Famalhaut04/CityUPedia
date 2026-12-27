@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "12770",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "84",
+  "capacity": "85",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "12:00 - 14:50",
+  "building": "LAU",
+  "room": "LT-501",
+  "instructor": "ZHONG Xiaoyan, ZHANG Cheng, SONG Yulei",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSE/C, MSE/P, MSE2/M, MSMEN2"
+  ]
+ }
+]

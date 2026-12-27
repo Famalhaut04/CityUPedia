@@ -2060,7 +2060,9 @@
   "MSEC 的 IS 系列课程仅收录允许 MSc Electronic Commerce 注册的班次。",
   "夏季学期（Summer Term 2026）：2026-06-08 至 2026-07-25 上课，计算学院授课式硕士的暑期以「项目 / 论文 / 实习延续」为主，不含常规授课班。6 学分的 capstone 课程（CS6520/CS6531/EC6001/DSC6024）在 SemB 与 Summer 均开设，故 semester_tag 记为 SemB+Summer；3 学分课程（DSC6006/BIOS6903/CS6535）仅 Summer 开设。官方 sample study plan 已确认 MSCS 的 CS6520 Project（暑期延续）；班次时间以 AIMS Master Class Schedule 为准，暑期班次时间为空。",
   "Semester B 2026/27 快照更新：CS5293、CS5182、CS5281、CS5288、CS5296、CS5483、CS5487、CS5491 八门课的班次时间已对照 AIMS 更新至 2026-09-03 00:14（Asia/Beijing）；其余课程班次仍为 2026-08-05/06 快照。",
-  "Semester B 2026/27 快照更新（第二批）：CS6493、CS6491、CS6487、CS6290、CS6284、CS5493、CS6283 七门课的班次时间已对照 AIMS 更新至 2026-09-03 00:15（Asia/Beijing）。"
+  "Semester B 2026/27 快照更新（第二批）：CS6493、CS6491、CS6487、CS6290、CS6284、CS5493、CS6283 七门课的班次时间已对照 AIMS 更新至 2026-09-03 00:15（Asia/Beijing）。",
+  "Semester B 2026/27 快照更新：计算学院（College of Computing）40 门补缺与复核课程班次已对照 AIMS 更新至 2026-12-27（Asia/Shanghai）；另确认 7 门本学期不开课。",
+  "Semester B 2026/27 快照更新：工学院（College of Engineering）91 门新开课班次（连同与计算学院共享的 5 门共 96 门）已对照 AIMS 更新至 2026-12-27（Asia/Shanghai）；另确认 7 门本学期不开课。"
  ],
  "courses": [
   {
@@ -2998,12 +3000,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "30",
+    "capacity": "30",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/BIOS8005.pdf"
   },
@@ -3368,12 +3370,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "65",
+    "capacity": "65",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/BME6138.pdf"
   },
@@ -3500,12 +3502,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "BMS5001A",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "110",
+    "capacity": "110",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track2"
@@ -3593,12 +3595,12 @@
    "prerequisites": "分子生物学或基因组学（Molecular biology or genomics）",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "110",
+    "capacity": "110",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track2"
@@ -3624,12 +3626,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "110",
+    "capacity": "110",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track2"
@@ -3721,12 +3723,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "110",
+    "capacity": "110",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track2"
@@ -3752,12 +3754,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "74",
+    "capacity": "74",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 6,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track2",
@@ -3993,12 +3995,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "85",
+    "capacity": "85",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 8,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track2",
@@ -4086,12 +4088,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "209",
+    "capacity": "296",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5018.pdf"
   },
@@ -4144,12 +4146,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "174",
+    "capacity": "300",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5106.pdf"
   },
@@ -4174,12 +4176,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "49",
+    "capacity": "110",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5108.pdf"
   },
@@ -4226,12 +4228,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "41",
+    "capacity": "90",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5137A.pdf"
   },
@@ -4252,12 +4254,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "30",
+    "capacity": "30",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5137B.pdf"
   },
@@ -4414,12 +4416,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "31",
+    "capacity": "40",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5160.pdf"
   },
@@ -4440,12 +4442,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "32",
+    "capacity": "40",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5203.pdf"
   },
@@ -4528,12 +4530,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "44",
+    "capacity": "105",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSSDS1": "prog_elec"
@@ -4613,12 +4615,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "30",
+    "capacity": "101",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSSDS1": "prog_elec"
@@ -4740,12 +4742,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "72",
+    "capacity": "80",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5301.pdf"
   },
@@ -4770,12 +4772,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "150",
+    "capacity": "150",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5325.pdf"
   },
@@ -4852,12 +4854,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "199",
+    "capacity": "200",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5564.pdf"
   },
@@ -4908,12 +4910,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "170",
+    "capacity": "170",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA5693.pdf"
   },
@@ -4938,12 +4940,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "300",
+    "capacity": "300",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6110.pdf"
   },
@@ -5072,12 +5074,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "119",
+    "capacity": "180",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MAHUM": "housing_elec"
@@ -5213,12 +5215,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "12",
+    "capacity": "42",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6304.pdf"
   },
@@ -5241,12 +5243,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "221",
+    "capacity": "270",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6318.pdf"
   },
@@ -5272,7 +5274,7 @@
     "capacity": "57",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6533.pdf"
   },
@@ -5293,12 +5295,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "Y",
-    "available": "68",
+    "web": "N",
+    "available": "161",
     "capacity": "161",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6535.pdf"
   },
@@ -5319,12 +5321,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "Y",
-    "available": "38",
+    "web": "N",
+    "available": "115",
     "capacity": "115",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6536.pdf"
   },
@@ -5345,12 +5347,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "Y",
-    "available": "22",
+    "web": "N",
+    "available": "154",
     "capacity": "154",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6537.pdf"
   },
@@ -5371,12 +5373,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "Y",
-    "available": "27",
+    "web": "N",
+    "available": "115",
     "capacity": "115",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6538.pdf"
   },
@@ -5397,12 +5399,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "151",
+    "capacity": "151",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6608.pdf"
   },
@@ -5425,12 +5427,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "52",
+    "capacity": "82",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CA6609.pdf"
   },
@@ -6606,11 +6608,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "available": "36",
+    "capacity": "190",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/CAI6002.pdf"
   },
@@ -7053,12 +7055,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track1",
@@ -10763,11 +10765,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "0",
-    "capacity": "0",
+    "available": "19",
+    "capacity": "100",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/DSC8001.pdf"
   },
@@ -10789,11 +10791,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "0",
-    "capacity": "0",
+    "available": "39",
+    "capacity": "100",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/DSC8002.pdf"
   },
@@ -11062,12 +11064,12 @@
    "prerequisites": "完成至少 15 个 MSEC 学分",
    "exclusive_course": "CS6521 Research/Internship Project 或 CS6538 Research/Internship Project",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EC6001.pdf"
   },
@@ -11096,12 +11098,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "220",
+    "capacity": "220",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 5,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE5410.pdf"
   },
@@ -11188,12 +11190,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "220",
+    "capacity": "220",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE5430.pdf"
   },
@@ -11256,12 +11258,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "210",
+    "capacity": "210",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 6,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE5437.pdf"
   },
@@ -11378,12 +11380,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "160",
+    "capacity": "160",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE5608.pdf"
   },
@@ -11496,12 +11498,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "200",
+    "capacity": "200",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE5811.pdf"
   },
@@ -11526,12 +11528,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "220",
+    "capacity": "220",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 6,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE5815.pdf"
   },
@@ -11556,12 +11558,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "219",
+    "capacity": "220",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6427.pdf"
   },
@@ -11588,12 +11590,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "159",
+    "capacity": "160",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6435.pdf"
   },
@@ -11684,12 +11686,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "10",
+    "capacity": "10",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6611.pdf"
   },
@@ -11716,12 +11718,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "79",
+    "capacity": "80",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6619.pdf"
   },
@@ -11748,12 +11750,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "159",
+    "capacity": "160",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6620.pdf"
   },
@@ -11782,12 +11784,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "99",
+    "capacity": "100",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6621.pdf"
   },
@@ -11812,12 +11814,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "149",
+    "capacity": "150",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6622.pdf"
   },
@@ -11900,12 +11902,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6627.pdf"
   },
@@ -11932,12 +11934,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "EE6611 EE6691",
    "summary": {
-    "web": "Y",
-    "available": "0",
-    "capacity": "1",
+    "web": "N",
+    "available": "4",
+    "capacity": "5",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6680.pdf"
   },
@@ -11996,12 +11998,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "EE6680 EE6680D EE6690",
    "summary": {
-    "web": "Y",
+    "web": "N",
     "available": "2",
     "capacity": "2",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE6691.pdf"
   },
@@ -12048,12 +12050,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "150",
+    "capacity": "150",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EE8402.pdf"
   },
@@ -12205,11 +12207,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "0",
-    "capacity": "0",
+    "available": "175",
+    "capacity": "265",
     "medium": "English"
    },
-   "section_count": 8,
+   "section_count": 16,
    "semester_tag": "SemA+SemB",
    "programme_elective_groups": {
     "MSBISA": "fit_core"
@@ -12328,11 +12330,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "55",
-    "capacity": "469",
+    "available": "170",
+    "capacity": "170",
     "medium": "English"
    },
-   "section_count": 8,
+   "section_count": 14,
    "semester_tag": "SemA+SemB",
    "programme_elective_groups": {
     "MSBISA": "fit_elec"
@@ -12623,11 +12625,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "240",
-    "capacity": "240",
+    "available": "300",
+    "capacity": "300",
     "medium": "English"
    },
-   "section_count": 3,
+   "section_count": 11,
    "semester_tag": "SemA+SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/EF5342.pdf"
   },
@@ -16181,12 +16183,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "123",
+    "capacity": "315",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSBISA": "mis_elec"
@@ -16347,11 +16349,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "0",
-    "capacity": "0",
+    "available": "215",
+    "capacity": "223",
     "medium": "English"
    },
-   "section_count": 2,
+   "section_count": 7,
    "semester_tag": "SemA+SemB",
    "programme_elective_groups": {
     "MSCBDA2": "qab",
@@ -16395,11 +16397,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "18",
-    "capacity": "207",
+    "available": "328",
+    "capacity": "495",
     "medium": "English"
    },
-   "section_count": 4,
+   "section_count": 11,
    "semester_tag": "SemA+SemB",
    "programme_elective_groups": {
     "MSCBDA2": "qab",
@@ -16551,12 +16553,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "162",
+    "capacity": "322",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 7,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSVC": "free_elective",
@@ -16699,12 +16701,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "201",
+    "capacity": "443",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 5,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSCBDA2": "qab",
@@ -16856,11 +16858,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "120",
-    "capacity": "120",
+    "available": "327",
+    "capacity": "328",
     "medium": "English"
    },
-   "section_count": 2,
+   "section_count": 8,
    "semester_tag": "SemA+SemB",
    "programme_elective_groups": {
     "MSVC": "free_elective",
@@ -16897,12 +16899,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "286",
+    "capacity": "398",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 6,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/IS6640.pdf"
   },
@@ -17030,12 +17032,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "240",
+    "capacity": "240",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/IS6940C.pdf"
   },
@@ -17071,12 +17073,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "175",
+    "capacity": "347",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 5,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/IS6941.pdf"
   },
@@ -21955,12 +21957,12 @@
    "prerequisites": "MA5617 Statistical Data Analysis，或通过 PH5102 且 BIOS5800 且 BIOS5801",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "112",
+    "capacity": "112",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MA6630.pdf"
   },
@@ -22390,12 +22392,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "202",
+    "capacity": "325",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 7,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSVC": "free_elective",
@@ -23322,7 +23324,7 @@
     "capacity": "60",
     "medium": "English"
    },
-   "section_count": 2,
+   "section_count": 6,
    "semester_tag": "SemA+SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE5112.pdf"
   },
@@ -23345,12 +23347,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "185",
+    "capacity": "185",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 6,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6001.pdf"
   },
@@ -23373,12 +23375,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "198",
+    "capacity": "198",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6005.pdf"
   },
@@ -23427,12 +23429,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "35",
+    "capacity": "35",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6008.pdf"
   },
@@ -23455,12 +23457,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "65",
+    "capacity": "65",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 6,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6046.pdf"
   },
@@ -23481,12 +23483,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "11",
+    "capacity": "91",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6110.pdf"
   },
@@ -23533,12 +23535,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "150",
+    "capacity": "150",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6114.pdf"
   },
@@ -23559,12 +23561,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "200",
+    "capacity": "200",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6115.pdf"
   },
@@ -23639,12 +23641,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "88",
+    "capacity": "180",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6126.pdf"
   },
@@ -23693,12 +23695,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "183",
+    "capacity": "183",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6128.pdf"
   },
@@ -23719,12 +23721,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "108",
+    "capacity": "200",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MNE6130.pdf"
   },
@@ -24158,12 +24160,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "233",
+    "capacity": "312",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 10,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIB": "biz",
@@ -24350,12 +24352,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "FB6721",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "37",
+    "capacity": "284",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 6,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MS6721.pdf"
   },
@@ -24464,12 +24466,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE5304.pdf"
   },
@@ -24606,12 +24608,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "100",
+    "capacity": "100",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6183.pdf"
   },
@@ -24632,12 +24634,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6184.pdf"
   },
@@ -24658,12 +24660,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6185.pdf"
   },
@@ -24684,12 +24686,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "100",
+    "capacity": "100",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6186.pdf"
   },
@@ -24710,12 +24712,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6187.pdf"
   },
@@ -24767,12 +24769,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6266.pdf"
   },
@@ -24793,12 +24795,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "120",
+    "capacity": "120",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6303.pdf"
   },
@@ -24845,12 +24847,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "AP6306 MSE6306",
    "summary": {
-    "web": "Y",
-    "available": "10",
-    "capacity": "65",
+    "web": "N",
+    "available": "1",
+    "capacity": "91",
     "medium": "English"
    },
-   "section_count": 1,
+   "section_count": 2,
    "semester_tag": "SemA+SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE6309.pdf"
   },
@@ -24871,12 +24873,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "84",
+    "capacity": "85",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE8015.pdf"
   },
@@ -24923,12 +24925,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "79",
+    "capacity": "80",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/MSE8021.pdf"
   },
@@ -25161,12 +25163,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "65",
+    "capacity": "65",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/NS5009.pdf"
   },
@@ -25215,12 +25217,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "55",
+    "capacity": "55",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/NS6002.pdf"
   },
@@ -25438,12 +25440,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "175",
+    "capacity": "175",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/PH6202.pdf"
   },
@@ -25498,12 +25500,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "170",
+    "capacity": "170",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/PH6204.pdf"
   },
@@ -25529,12 +25531,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "145",
+    "capacity": "145",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/PH6205.pdf"
   },
@@ -25849,12 +25851,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "90",
+    "capacity": "90",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track1"
@@ -26036,12 +26038,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "AP8172 / PHY8502",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "55",
+    "capacity": "55",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track1"
@@ -26223,12 +26225,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "PHY8603",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "45",
+    "capacity": "45",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track1"
@@ -26254,12 +26256,12 @@
    "prerequisites": "建议先学习 Python 编程（建议先修 PHY5504 Data Acquisition and Processing Skills for Physicists I）",
    "exclusive_course": "PHY8604",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "26",
+    "capacity": "123",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track1"
@@ -27045,12 +27047,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "43",
+    "capacity": "260",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 9,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/PIA5702.pdf"
   },
@@ -27073,12 +27075,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "49",
+    "capacity": "250",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 9,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/PIA5703.pdf"
   },
@@ -27196,12 +27198,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "247",
+    "capacity": "250",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 10,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MAHUM": "housing_elec",
@@ -28072,12 +28074,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "105",
+    "capacity": "105",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28104,12 +28106,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "100",
+    "capacity": "110",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28136,12 +28138,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "85",
+    "capacity": "95",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28168,12 +28170,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "33",
+    "capacity": "155",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28200,12 +28202,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "33",
+    "capacity": "155",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28303,12 +28305,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "114",
+    "capacity": "114",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28398,12 +28400,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "32",
+    "capacity": "80",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28523,12 +28525,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "66",
+    "capacity": "70",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28555,12 +28557,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "64",
+    "capacity": "70",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -28653,12 +28655,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "35",
+    "capacity": "35",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSAIFS": "track3",
@@ -30310,12 +30312,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "184",
+    "capacity": "184",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MACM": "ttc_core"
@@ -32688,12 +32690,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "194",
+    "capacity": "195",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSHSB": "hs"
@@ -32733,12 +32735,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "118",
+    "capacity": "420",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 8,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSVC": "free_elective",
@@ -32801,12 +32803,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "199",
+    "capacity": "200",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6015.pdf"
   },
@@ -32829,12 +32831,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "40",
+    "capacity": "40",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6018.pdf"
   },
@@ -32920,12 +32922,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "205",
+    "capacity": "205",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSVC": "free_elective"
@@ -32953,12 +32955,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "68",
+    "capacity": "260",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 3,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MPH": "rt"
@@ -33075,12 +33077,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "108",
+    "capacity": "110",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6108.pdf"
   },
@@ -33103,12 +33105,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "20",
+    "capacity": "155",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6109.pdf"
   },
@@ -33137,12 +33139,12 @@
    "prerequisites": "SYE4003 Artificial Intelligence and Advanced Technology in Manufacturing and Operations or SYE6106 Intelligent Manufacturing for Engineering Managers",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "N",
-    "available": "0",
-    "capacity": "0",
+    "web": "Y",
+    "available": "248",
+    "capacity": "248",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 4,
    "semester_tag": "SemB",
    "programme_elective_groups": {
     "MSVC": "free_elective"
@@ -33218,12 +33220,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "5",
+    "capacity": "140",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6202.pdf"
   },
@@ -33358,12 +33360,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "20",
+    "capacity": "130",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6302.pdf"
   },
@@ -33442,12 +33444,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "140",
+    "capacity": "140",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6309.pdf"
   },
@@ -33534,12 +33536,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "N",
+    "available": "20",
+    "capacity": "20",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB+Summer",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6610.pdf"
   },
@@ -33588,12 +33590,12 @@
    "prerequisites": "Nil",
    "exclusive_course": "Nil",
    "summary": {
-    "web": "",
-    "available": "",
-    "capacity": "",
-    "medium": ""
+    "web": "Y",
+    "available": "170",
+    "capacity": "170",
+    "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 2,
    "semester_tag": "SemB",
    "pdf_url": "https://www.cityu.edu.hk/pg/202627/course/SYE6621.pdf"
   },
@@ -34342,11 +34344,11 @@
    "exclusive_course": "Nil",
    "summary": {
     "web": "Y",
-    "available": "0",
-    "capacity": "0",
+    "available": "190",
+    "capacity": "190",
     "medium": "English"
    },
-   "section_count": 0,
+   "section_count": 1,
    "semester_tag": "SemB"
   },
   {

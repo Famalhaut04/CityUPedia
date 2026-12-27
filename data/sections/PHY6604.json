@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "13960",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "1",
+  "capacity": "98",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "CMC",
+  "room": "M5050",
+  "instructor": "YU Wing Chi, XU Haowei, CHEN Jiasheng, ZHANG Ge, ZHONG Yiming",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSPDMQT"
+  ]
+ },
+ {
+  "crn": "14663",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "25",
+  "capacity": "25",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 21:50",
+  "building": "CMC",
+  "room": "M5050",
+  "instructor": "YU Wing Chi, XU Haowei, CHEN Jiasheng, ZHANG Ge, ZHONG Yiming",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ }
+]

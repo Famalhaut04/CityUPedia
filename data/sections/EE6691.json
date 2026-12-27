@@ -16,5 +16,23 @@
     "notes": [
       "only for Programme: MSCIEIR, MSEEEIR, MSEIEIR, MSEIEIR2, MSMITIR, MSMITIR2"
     ]
+  },
+  {
+    "crn": "12831",
+    "section": "D01",
+    "credits": 12,
+    "web": "N",
+    "available": "2",
+    "capacity": "2",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "",
+    "time": "",
+    "building": "",
+    "room": "",
+    "instructor": "CHAN Chi Hung S.",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCIEIR, MSEEEIR, MSEIEIR, MSEIEIR2, MSMITIR, MSMITIR2"
+    ]
   }
 ]

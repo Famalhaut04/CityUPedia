@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "crn": "13782",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "60",
+  "capacity": "60",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 20:50",
+  "building": "LAU",
+  "room": "6-213",
+  "instructor": "ZHU Xiaowei, LU Qihong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSN1"
+  ]
+ },
+ {
+  "crn": "14727",
+  "section": "C62",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "19:00 - 20:50",
+  "building": "LAU",
+  "room": "6-213",
+  "instructor": "ZHU Xiaowei, LU Qihong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ },
+ {
+  "crn": "13783",
+  "section": "T61",
+  "credits": 0,
+  "web": "Y",
+  "available": "60",
+  "capacity": "60",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 20:50",
+  "building": "LI",
+  "room": "4208",
+  "instructor": "ZHU Xiaowei, LU Qihong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSN1"
+  ]
+ },
+ {
+  "crn": "14728",
+  "section": "T62",
+  "credits": 0,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 20:50",
+  "building": "LI",
+  "room": "4208",
+  "instructor": "ZHU Xiaowei, LU Qihong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

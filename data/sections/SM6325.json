@@ -1,1 +1,57 @@
-[]
+[
+ {
+  "crn": "12726",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "176",
+  "capacity": "176",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "CMC",
+  "room": "M8051",
+  "instructor": "LEINO Olli Tapio",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MACM, SM/C, SM/M, SM/P",
+   "only for Major: CTNF"
+  ]
+ },
+ {
+  "crn": "12727",
+  "section": "CP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "3",
+  "capacity": "3",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "CMC",
+  "room": "M8051",
+  "instructor": "LEINO Olli Tapio",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCIE, MSCIEBM, MSMIT1, MSMITBM2"
+  ]
+ },
+ {
+  "crn": "13464",
+  "section": "CQ1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "19:00 - 21:50",
+  "building": "CMC",
+  "room": "M8051",
+  "instructor": "LEINO Olli Tapio",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MFACM"
+  ]
+ }
+]

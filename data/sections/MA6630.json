@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "12324",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "82",
+  "capacity": "82",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "G600",
+  "instructor": "LIAN Heng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSFMS1"
+  ]
+ },
+ {
+  "crn": "12591",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "25",
+  "capacity": "25",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "G600",
+  "instructor": "LIAN Heng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCBIOS1"
+  ]
+ },
+ {
+  "crn": "13316",
+  "section": "CC1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "S",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "G600",
+  "instructor": "LIAN Heng",
+  "medium": "English",
+  "notes": [
+   "only for Programme: BIOS2/P"
+  ]
+ }
+]

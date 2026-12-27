@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "14043",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "138",
+  "capacity": "138",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "15:00 - 17:50",
+  "building": "CMC",
+  "room": "M9001",
+  "instructor": "LI Chaojie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEEE, MSEEEBM, MSEEEIR, MSEIE2, MSEIEBM2, MSEIEIR2, MSMIT1, MSMITBM2, MSMITIR2"
+  ]
+ },
+ {
+  "crn": "14061",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "11",
+  "capacity": "12",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "15:00 - 17:50",
+  "building": "CMC",
+  "room": "M9001",
+  "instructor": "LI Chaojie",
+  "medium": "English",
+  "notes": [
+   "only for Programme: EE2/C, EE2/M, EE2/P"
+  ]
+ }
+]

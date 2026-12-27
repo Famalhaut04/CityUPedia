@@ -18,5 +18,25 @@
       "only for Stream: CEG",
       "only for Cohort: 2024, 2025, 2026"
     ]
+  },
+  {
+    "crn": "12865",
+    "section": "D01",
+    "credits": 3,
+    "web": "N",
+    "available": "161",
+    "capacity": "161",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "",
+    "time": "",
+    "building": "",
+    "room": "",
+    "instructor": "YIN Xianfei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCAE1",
+      "only for Stream: CEG",
+      "only for Cohort: 2024, 2025, 2026"
+    ]
   }
 ]

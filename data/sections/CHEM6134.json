@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "crn": "14514",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "80",
+  "capacity": "80",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 20:50",
+  "building": "YEUNG",
+  "room": "LT-15",
+  "instructor": "HUANG Bolong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCHEM1"
+  ]
+ },
+ {
+  "crn": "14618",
+  "section": "C62",
+  "credits": 3,
+  "web": "Y",
+  "available": "40",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "19:00 - 20:50",
+  "building": "YEUNG",
+  "room": "LT-15",
+  "instructor": "HUANG Bolong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ },
+ {
+  "crn": "14619",
+  "section": "T61",
+  "credits": 0,
+  "web": "Y",
+  "available": "80",
+  "capacity": "80",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "21:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-15",
+  "instructor": "HUANG Bolong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCHEM1"
+  ]
+ },
+ {
+  "crn": "14620",
+  "section": "T62",
+  "credits": 0,
+  "web": "Y",
+  "available": "40",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "21:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-15",
+  "instructor": "HUANG Bolong",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ }
+]

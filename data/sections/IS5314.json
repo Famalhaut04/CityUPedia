@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "12413",
+  "section": "S61",
+  "credits": 3,
+  "web": "Y",
+  "available": "120",
+  "capacity": "120",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-1",
+  "instructor": "CHEUNG Bryan",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSBISA, MSBISB"
+  ]
+ },
+ {
+  "crn": "10621",
+  "section": "SP1",
+  "credits": 3,
+  "web": "Y",
+  "available": "3",
+  "capacity": "195",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "M",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "LT-1",
+  "instructor": "CHEUNG Bryan",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEC4"
+  ]
+ }
+]

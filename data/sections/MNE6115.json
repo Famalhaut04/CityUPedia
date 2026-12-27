@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "15643",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "200",
+  "capacity": "200",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "13:00 - 15:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "LIU Jiaqi",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSME1"
+  ]
+ }
+]

@@ -1,1 +1,21 @@
-[]
+[
+ {
+  "crn": "14300",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "170",
+  "capacity": "170",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "16:00 - 18:50",
+  "building": "LI",
+  "room": "2505",
+  "instructor": "WANG Jianfeng J., KWOK Fiona",
+  "medium": "English",
+  "notes": [
+   "only for Programme: CA2/M, CA2/P, MSCAE1",
+   "only for Stream: CEG"
+  ]
+ }
+]

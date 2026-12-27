@@ -1,1 +1,39 @@
-[]
+[
+ {
+  "crn": "13379",
+  "section": "CA1",
+  "credits": 3,
+  "web": "N",
+  "available": "32",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "12:00 - 14:50",
+  "building": "YEUNG",
+  "room": "P4701",
+  "instructor": "HWANG Iris",
+  "medium": "English",
+  "notes": [
+   "only for Major: ARCH"
+  ]
+ },
+ {
+  "crn": "13753",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "40",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "12:00 - 14:50",
+  "building": "YEUNG",
+  "room": "P4701",
+  "instructor": "HWANG Iris",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP2",
+   "only for Cohort: 2025"
+  ]
+ }
+]

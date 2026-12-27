@@ -142,5 +142,149 @@
     "notes": [
       "only for Programme: MSAE"
     ]
+  },
+  {
+    "crn": "10603",
+    "section": "S01",
+    "credits": 3,
+    "web": "Y",
+    "available": "FULL",
+    "capacity": "90",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "10:00 - 12:50",
+    "building": "LI",
+    "room": "1503",
+    "instructor": "HUANG Qianqian",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSBISB"
+    ]
+  },
+  {
+    "crn": "10868",
+    "section": "S02",
+    "credits": 3,
+    "web": "Y",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "15:00 - 17:50",
+    "building": "LI",
+    "room": "1614",
+    "instructor": "ZHANG Lei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCBDA2, MSCBDA3, MSCOSCM"
+    ]
+  },
+  {
+    "crn": "14075",
+    "section": "S03",
+    "credits": 3,
+    "web": "Y",
+    "available": "85",
+    "capacity": "85",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "09:00 - 11:50",
+    "building": "LI",
+    "room": "3508",
+    "instructor": "ZHANG Lei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAE"
+    ]
+  },
+  {
+    "crn": "11004",
+    "section": "SA1",
+    "credits": 3,
+    "web": "Y",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "10:00 - 12:50",
+    "building": "LI",
+    "room": "1503",
+    "instructor": "HUANG Qianqian",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAE"
+    ]
+  },
+  {
+    "crn": "11423",
+    "section": "SA2",
+    "credits": 3,
+    "web": "Y",
+    "available": "46",
+    "capacity": "46",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "15:00 - 17:50",
+    "building": "LI",
+    "room": "1614",
+    "instructor": "ZHANG Lei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAE"
+    ]
+  },
+  {
+    "crn": "12179",
+    "section": "SB2",
+    "credits": 3,
+    "web": "Y",
+    "available": "20",
+    "capacity": "20",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "15:00 - 17:50",
+    "building": "LI",
+    "room": "1614",
+    "instructor": "ZHANG Lei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MAIA, MSEC4"
+    ]
+  },
+  {
+    "crn": "12180",
+    "section": "SC2",
+    "credits": 3,
+    "web": "N",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "15:00 - 17:50",
+    "building": "LI",
+    "room": "1614",
+    "instructor": "ZHANG Lei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSFMS1"
+    ]
+  },
+  {
+    "crn": "12826",
+    "section": "SD2",
+    "credits": 3,
+    "web": "N",
+    "available": "9",
+    "capacity": "9",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "R",
+    "time": "15:00 - 17:50",
+    "building": "LI",
+    "room": "1614",
+    "instructor": "ZHANG Lei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCIE, MSCIEBM, MSEEE, MSEEEBM, MSEIE2, MSEIEBM2, MSMIT1, MSMITBM2"
+    ]
   }
 ]

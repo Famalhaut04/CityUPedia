@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "13386",
+  "section": "C01",
+  "credits": 6,
+  "web": "Y",
+  "available": "31",
+  "capacity": "40",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "09:00 - 14:50",
+  "building": "CMC",
+  "room": "M8020",
+  "instructor": "HWANG Iris",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MARCH2"
+  ]
+ }
+]

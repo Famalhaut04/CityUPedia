@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "12955",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "14:00 - 16:50",
+  "building": "LAU",
+  "room": "6-212",
+  "instructor": "DAHLSTEN Oscar Carl Olof",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSPDMQT"
+  ]
+ },
+ {
+  "crn": "14662",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "25",
+  "capacity": "25",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "W",
+  "time": "14:00 - 16:50",
+  "building": "LAU",
+  "room": "6-212",
+  "instructor": "DAHLSTEN Oscar Carl Olof",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ }
+]

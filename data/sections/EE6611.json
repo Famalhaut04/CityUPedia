@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "10158",
+  "section": "D01",
+  "credits": 3,
+  "web": "N",
+  "available": "10",
+  "capacity": "10",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "",
+  "time": "",
+  "building": "",
+  "room": "",
+  "instructor": "YUEN Shiu Yin K.",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCIE, MSCIEBM, MSCIEIR, MSEEE, MSEEEBM, MSEEEIR, MSEIE2, MSEIEBM2, MSEIEIR2, MSMIT1, MSMITBM2, MSMITIR2"
+  ]
+ }
+]

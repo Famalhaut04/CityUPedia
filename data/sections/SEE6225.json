@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "13874",
+  "section": "C61",
+  "credits": 3,
+  "web": "Y",
+  "available": "30",
+  "capacity": "30",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "P4704",
+  "instructor": "VON EIFF David William",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEGEV"
+  ]
+ },
+ {
+  "crn": "15288",
+  "section": "CP2",
+  "credits": 3,
+  "web": "Y",
+  "available": "FULL",
+  "capacity": "0",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "P4704",
+  "instructor": "VON EIFF David William",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIFS"
+  ]
+ },
+ {
+  "crn": "13875",
+  "section": "CP3",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "5",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "19:00 - 21:50",
+  "building": "YEUNG",
+  "room": "P4704",
+  "instructor": "VON EIFF David William",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSVC"
+  ]
+ }
+]

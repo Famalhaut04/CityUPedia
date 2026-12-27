@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "crn": "14997",
+  "section": "S03",
+  "credits": 3,
+  "web": "N",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "14:00 - 16:50",
+  "building": "LI",
+  "room": "2301",
+  "instructor": "TBA SYE001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSAIDI"
+  ]
+ }
+]

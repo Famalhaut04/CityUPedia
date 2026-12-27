@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "crn": "12882",
+  "section": "C01",
+  "credits": 3,
+  "web": "Y",
+  "available": "54",
+  "capacity": "54",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "09:00 - 11:50",
+  "building": "YEUNG",
+  "room": "P4703",
+  "instructor": "LUK Kwai Man",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSEEE, MSEEEBM, MSEEEIR, MSEIE2, MSEIEBM2, MSEIEIR2"
+  ]
+ },
+ {
+  "crn": "12883",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "20",
+  "capacity": "20",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "09:00 - 11:50",
+  "building": "YEUNG",
+  "room": "P4703",
+  "instructor": "LUK Kwai Man",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MSCIE, MSCIEBM, MSCIEIR, MSMIT1, MSMITBM2, MSMITIR2"
+  ]
+ },
+ {
+  "crn": "12884",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "5",
+  "capacity": "6",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "T",
+  "time": "09:00 - 11:50",
+  "building": "YEUNG",
+  "room": "P4703",
+  "instructor": "LUK Kwai Man",
+  "medium": "English",
+  "notes": [
+   "only for Programme: EE2/C, EE2/M, EE2/P"
+  ]
+ }
+]

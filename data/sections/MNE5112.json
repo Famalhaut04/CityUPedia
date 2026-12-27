@@ -34,5 +34,77 @@
     "notes": [
       "only for Programme: MSME1"
     ]
+  },
+  {
+    "crn": "12150",
+    "section": "C01",
+    "credits": 3,
+    "web": "Y",
+    "available": "55",
+    "capacity": "55",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "14:00 - 15:50",
+    "building": "LI",
+    "room": "5012",
+    "instructor": "LU Jian, ZHANG Jiong",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSME1"
+    ]
+  },
+  {
+    "crn": "12153",
+    "section": "CA1",
+    "credits": 3,
+    "web": "N",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "14:00 - 15:50",
+    "building": "LI",
+    "room": "5012",
+    "instructor": "LU Jian, ZHANG Jiong",
+    "medium": "English",
+    "notes": [
+      "only for Major: M.E., NRE"
+    ]
+  },
+  {
+    "crn": "12152",
+    "section": "T01",
+    "credits": 0,
+    "web": "Y",
+    "available": "55",
+    "capacity": "55",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "16:00 - 16:50",
+    "building": "LI",
+    "room": "5012",
+    "instructor": "LU Jian, ZHANG Jiong",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSME1"
+    ]
+  },
+  {
+    "crn": "12154",
+    "section": "TA1",
+    "credits": 0,
+    "web": "N",
+    "available": "5",
+    "capacity": "5",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "T",
+    "time": "16:00 - 16:50",
+    "building": "LI",
+    "room": "5012",
+    "instructor": "LU Jian, ZHANG Jiong",
+    "medium": "English",
+    "notes": [
+      "only for Major: M.E., NRE"
+    ]
   }
 ]

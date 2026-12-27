@@ -1,1 +1,164 @@
-[]
+[
+ {
+  "crn": "10950",
+  "section": "CX1",
+  "credits": 3,
+  "web": "Y",
+  "available": "8",
+  "capacity": "225",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "18:30 - 20:20",
+  "building": "LI",
+  "room": "3505",
+  "instructor": "HU Wanyang",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "10736",
+  "section": "CY1",
+  "credits": 3,
+  "web": "Y",
+  "available": "35",
+  "capacity": "35",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "18:30 - 20:20",
+  "building": "LI",
+  "room": "3505",
+  "instructor": "HU Wanyang",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP1, MUDP2"
+  ]
+ },
+ {
+  "crn": "10951",
+  "section": "TX1",
+  "credits": 0,
+  "web": "Y",
+  "available": "2",
+  "capacity": "38",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "20:30 - 22:30",
+  "building": "LI",
+  "room": "2312",
+  "instructor": "HU Wanyang",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "11880",
+  "section": "TX2",
+  "credits": 0,
+  "web": "Y",
+  "available": "3",
+  "capacity": "38",
+  "date": "17/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "20:30 - 22:20",
+  "building": "LI",
+  "room": "2312",
+  "instructor": "HU Wanyang",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "11923",
+  "section": "TX3",
+  "credits": 0,
+  "web": "Y",
+  "available": "1",
+  "capacity": "38",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "20:30 - 22:20",
+  "building": "LI",
+  "room": "2405",
+  "instructor": "CHAU Alvin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "12615",
+  "section": "TX4",
+  "credits": 0,
+  "web": "Y",
+  "available": "FULL",
+  "capacity": "37",
+  "date": "17/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "20:30 - 22:20",
+  "building": "LI",
+  "room": "2405",
+  "instructor": "CHAU Alvin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "13812",
+  "section": "TX5",
+  "credits": 0,
+  "web": "Y",
+  "available": "1",
+  "capacity": "37",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "16:00 - 17:50",
+  "building": "LI",
+  "room": "1312",
+  "instructor": "TBA PIA001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "14939",
+  "section": "TX6",
+  "credits": 0,
+  "web": "Y",
+  "available": "1",
+  "capacity": "37",
+  "date": "17/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "16:00 - 17:50",
+  "building": "LI",
+  "room": "1312",
+  "instructor": "TBA PIA001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MAHUM"
+  ]
+ },
+ {
+  "crn": "12268",
+  "section": "TY1",
+  "credits": 0,
+  "web": "Y",
+  "available": "35",
+  "capacity": "35",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "R",
+  "time": "20:30 - 22:20",
+  "building": "LI",
+  "room": "1306",
+  "instructor": "TBA PIA001",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP1, MUDP2"
+  ]
+ }
+]

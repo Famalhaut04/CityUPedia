@@ -18,5 +18,25 @@
       "only for Stream: DCM",
       "only for Cohort: 2024, 2025, 2026"
     ]
+  },
+  {
+    "crn": "12868",
+    "section": "D01",
+    "credits": 3,
+    "web": "N",
+    "available": "115",
+    "capacity": "115",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "",
+    "time": "",
+    "building": "",
+    "room": "",
+    "instructor": "YIN Xianfei",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSCM2",
+      "only for Stream: DCM",
+      "only for Cohort: 2023, 2024, 2025, 2026"
+    ]
   }
 ]

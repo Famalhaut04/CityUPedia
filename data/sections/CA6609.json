@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "crn": "13654",
+  "section": "CA1",
+  "credits": 3,
+  "web": "Y",
+  "available": "2",
+  "capacity": "32",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "09:00 - 11:50",
+  "building": "YEUNG",
+  "room": "LT-11",
+  "instructor": "TSOU Jin Yeu, YIP Alvin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MARCH2"
+  ]
+ },
+ {
+  "crn": "13754",
+  "section": "CB1",
+  "credits": 3,
+  "web": "Y",
+  "available": "50",
+  "capacity": "50",
+  "date": "11/01/2027 - 17/04/2027",
+  "day": "F",
+  "time": "09:00 - 11:50",
+  "building": "YEUNG",
+  "room": "LT-11",
+  "instructor": "TSOU Jin Yeu, YIP Alvin",
+  "medium": "English",
+  "notes": [
+   "only for Programme: MUDP2"
+  ]
+ }
+]

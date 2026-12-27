@@ -71,5 +71,132 @@
       "only for Programme: MSBISB",
       "only for Cohort: 2024, 2025"
     ]
+  },
+  {
+    "crn": "13420",
+    "section": "S01",
+    "credits": 3,
+    "web": "Y",
+    "available": "160",
+    "capacity": "260",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "S",
+    "time": "10:00 - 12:50",
+    "building": "MMW",
+    "room": "2450",
+    "instructor": "YU Miao",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI"
+    ]
+  },
+  {
+    "crn": "13512",
+    "section": "S02",
+    "credits": 3,
+    "web": "Y",
+    "available": "Full",
+    "capacity": "67",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "S",
+    "time": "19:00 - 21:50",
+    "building": "YEUNG",
+    "room": "LT-5",
+    "instructor": "CHOW Andy",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI"
+    ]
+  },
+  {
+    "crn": "14506",
+    "section": "S03",
+    "credits": 3,
+    "web": "Y",
+    "available": "65",
+    "capacity": "65",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "S",
+    "time": "19:00 - 21:50",
+    "building": "YEUNG",
+    "room": "LT-5",
+    "instructor": "CHOW Andy",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSMI"
+    ]
+  },
+  {
+    "crn": "15094",
+    "section": "S61",
+    "credits": 3,
+    "web": "Y",
+    "available": "65",
+    "capacity": "65",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "S",
+    "time": "10:00 - 12:50",
+    "building": "MMW",
+    "room": "2450",
+    "instructor": "YU Miao",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MAGBM"
+    ]
+  },
+  {
+    "crn": "13917",
+    "section": "SA1",
+    "credits": 3,
+    "web": "Y",
+    "available": "20",
+    "capacity": "20",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "S",
+    "time": "10:00 - 12:50",
+    "building": "MMW",
+    "room": "2450",
+    "instructor": "YU Miao",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSMKT"
+    ]
+  },
+  {
+    "crn": "15093",
+    "section": "SB1",
+    "credits": 3,
+    "web": "Y",
+    "available": "8",
+    "capacity": "8",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "S",
+    "time": "19:00 - 21:50",
+    "building": "YEUNG",
+    "room": "LT-5",
+    "instructor": "CHOW Andy",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSAIDI"
+    ]
+  },
+  {
+    "crn": "15624",
+    "section": "SP1",
+    "credits": 3,
+    "web": "Y",
+    "available": "10",
+    "capacity": "10",
+    "date": "11/01/2027 - 17/04/2027",
+    "day": "S",
+    "time": "19:00 - 21:50",
+    "building": "YEUNG",
+    "room": "LT-5",
+    "instructor": "CHOW Andy",
+    "medium": "English",
+    "notes": [
+      "only for Programme: MSBISB",
+      "only for Cohort: 2024, 2025"
+    ]
   }
 ]
