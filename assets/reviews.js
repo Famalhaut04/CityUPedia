@@ -127,24 +127,32 @@
     // 有评价的课程排在前面，其余按课程代码；同一院系里大部分课没有评价，避免首屏全是“暂无评分”
     const rank = (course) => (groupedReviews[String(course.code)]?.length ? 2 : 0)
       + (course.recommendation && course.recommendation.level !== "unknown" ? 1 : 0);
-    container.innerHTML = courses
+    const sorted = courses
       .slice()
-      .sort((a, b) => rank(b) - rank(a) || String(a.code).localeCompare(String(b.code)))
+      .sort((a, b) => rank(b) - rank(a) || String(a.code).localeCompare(String(b.code)));
+    container.innerHTML = sorted
       .map((course) => courseCard(course, groupedReviews[String(course.code)] || []))
       .join("");
-    // 绑定点击：直接跳转到课程详情页
-    container.querySelectorAll(".reviews-course-row").forEach((card) => {
-      const open = () => {
-        const code = card.getAttribute("data-code");
-        if (code) window.location.href = `course.html?code=${encodeURIComponent(code)}&from=reviews`;
-      };
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          open();
-        }
-      });
+    ensureListDelegation(container);
+  }
+
+  function ensureListDelegation(container) {
+    if (container.dataset.delegated === "1") return;
+    container.dataset.delegated = "1";
+    const openFromEvent = (event) => {
+      const card = event.target.closest(".reviews-course-row[data-code]");
+      if (!card) return;
+      const code = card.getAttribute("data-code");
+      if (code) window.location.href = `course.html?code=${encodeURIComponent(code)}&from=reviews`;
+    };
+    container.addEventListener("click", openFromEvent);
+    container.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        const card = event.target.closest(".reviews-course-row[data-code]");
+        if (!card) return;
+        event.preventDefault();
+        openFromEvent(event);
+      }
     });
   }
 
@@ -180,11 +188,15 @@
     showCourses(currentCourses);
   }
 
-  async function showCourses(courses) {
+  const REVIEWS_PAGE_SIZE = 40;
+
+  async function showCourses(courses, visibleLimit = REVIEWS_PAGE_SIZE) {
     const request = ++viewRequest;
-    const codes = courses.map((course) => course.code);
+    const totalCount = courses.length;
+    const slice = courses.slice(0, visibleLimit);
+    const codes = slice.map((course) => course.code);
     reviewsPending = true;
-    renderCourseList(courses, {});
+    renderCourseList(slice, {});
     applyStats(courses, {});
     const status = document.getElementById("reviews-loading-status");
     if (status) { status.hidden = false; status.textContent = "课程目录已就绪，正在加载当前列表的评价…"; }
@@ -195,13 +207,25 @@
     if (request !== viewRequest) return;
     reviewsPending = false;
     const grouped = results[1].status === "fulfilled" ? results[1].value : {};
-    renderCourseList(courses, grouped);
-    applyStats(courses, grouped);
+    renderCourseList(slice, grouped);
+    applyStats(slice, grouped);
+    const container = document.getElementById("reviews-course-list");
+    if (container && totalCount > slice.length) {
+      const moreWrap = document.createElement("div");
+      moreWrap.style.cssText = "text-align:center;margin:1rem 0;";
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "button button-quiet";
+      moreBtn.textContent = `加载更多（已显示 ${slice.length} / ${totalCount} 门）`;
+      moreBtn.addEventListener("click", () => showCourses(courses, visibleLimit + REVIEWS_PAGE_SIZE));
+      moreWrap.appendChild(moreBtn);
+      container.appendChild(moreWrap);
+    }
     if (status) {
       const failed = results.some((result) => result.status === "rejected");
       status.hidden = !failed;
       status.innerHTML = failed ? '部分评价加载失败。<button type="button">重试</button>' : "";
-      status.querySelector("button")?.addEventListener("click", () => showCourses(courses));
+      status.querySelector("button")?.addEventListener("click", () => showCourses(courses, visibleLimit));
     }
   }
 
@@ -227,10 +251,12 @@
       }
       return;
     }
-    const matched = allCourses.filter((course) =>
-      String(course.code).toUpperCase().includes(q)
-      || String(course.programme_title || course.title || "").toUpperCase().includes(q)
-    );
+    const matched = allCourses.filter((course) => {
+      const codeUpper = String(course.code).toUpperCase();
+      if (q.length < 2) return codeUpper.startsWith(q);
+      return codeUpper.includes(q)
+        || String(course.programme_title || course.title || "").toUpperCase().includes(q);
+    });
     if (!matched.length) {
       empty.hidden = false;
       // textContent 已经不会解析 HTML，再转义会让 & < > 等字符原样显示成实体

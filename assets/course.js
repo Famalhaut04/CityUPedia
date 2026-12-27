@@ -105,7 +105,7 @@
             <h2>提交评价</h2>
             <p class="my-review-hint">${MSDS.larkReviewsEnabled() ? "填写下方表单提交你的课程评价，提交后由 CSSA 管理员审核通过后展示。" : "评分与评语仅保存在当前浏览器本地，仅供自己参考（云端共享未启用）。"}</p>
             ${MSDS.larkReviewsEnabled() ? `
-            <iframe src="${MSDS.escapeHtml(window.LARK_CONFIG.formUrl)}" style="width:100%;height:680px;border:none;min-height:480px;" title="课程评价表单" allow="clipboard-read;clipboard-write"></iframe>
+            <iframe src="${MSDS.escapeHtml(window.LARK_CONFIG.formUrl)}" loading="lazy" style="width:100%;height:680px;border:none;min-height:480px;" title="课程评价表单" allow="clipboard-read;clipboard-write"></iframe>
             <p class="my-review-hint" style="margin-top:0.5rem;">表单由飞书提供，填写后数据进入审核流程。</p>
             ` : `
             <div class="my-review-form">
@@ -192,23 +192,7 @@
             </div>
           </section>
 
-          ${quotedSources.length ? `
-          <section class="detail-section source-section">
-            <h2>原始来源与评价原文</h2>
-            <p class="source-section-intro">以下内容按课程从原始帖子中摘录，保留原作者信息与措辞，仅整理换行和标点；无关课程、话题标签和无关评论未收录。</p>
-            <div class="source-list">${quotedSources.map((source) => `
-              <article class="source-review">
-                <div class="source-review-header">
-                  <div>
-                    <strong>${MSDS.escapeHtml(source.title)}</strong>
-                    <span>${MSDS.escapeHtml(source.platform)} · 学生经验</span>
-                  </div>
-                  <a class="source-review-link" href="${MSDS.escapeHtml(source.url)}" target="_blank" rel="noreferrer">查看原文</a>
-                </div>
-                <p>${MSDS.escapeHtml(source.review)}</p>
-              </article>`).join("")}</div>
-            <div class="notice source-notice"><strong>阅读提示：</strong>学生经验对应往届课程，考核方式、教师与难度可能变化。当前班次事实来自 ${MSDS.escapeHtml(data.schedule_as_of || "课表快照")} 的 AIMS 课表快照。</div>
-          </section>` : ""}
+          <div id="course-sources-slot">${renderSourcesSectionHtml(data, quotedSources)}</div>
         </div>
       </div>`;
 
@@ -548,8 +532,29 @@
     return;
   }
 
+  function renderSourcesSectionHtml(data, quotedSources) {
+    if (!quotedSources.length) return "";
+    return `
+          <section class="detail-section source-section">
+            <h2>原始来源与评价原文</h2>
+            <p class="source-section-intro">以下内容按课程从原始帖子中摘录，保留原作者信息与措辞，仅整理换行和标点；无关课程、话题标签和无关评论未收录。</p>
+            <div class="source-list">${quotedSources.map((source) => `
+              <article class="source-review">
+                <div class="source-review-header">
+                  <div>
+                    <strong>${MSDS.escapeHtml(source.title)}</strong>
+                    <span>${MSDS.escapeHtml(source.platform)} · 学生经验</span>
+                  </div>
+                  <a class="source-review-link" href="${MSDS.escapeHtml(source.url)}" target="_blank" rel="noreferrer">查看原文</a>
+                </div>
+                <p>${MSDS.escapeHtml(source.review)}</p>
+              </article>`).join("")}</div>
+            <div class="notice source-notice"><strong>阅读提示：</strong>学生经验对应往届课程，考核方式、教师与难度可能变化。当前班次事实来自 ${MSDS.escapeHtml(data.schedule_as_of || "课表快照")} 的 AIMS 课表快照。</div>
+          </section>`;
+  }
+
   Promise.all([
-    MSDS.loadCourseDetails([code], { sources: true }),
+    MSDS.loadCourseDetails([code], { sources: false }),
     fetch("data/course-documents/index.json").then((response) => {
       if (!response.ok) throw new Error("课程介绍索引读取失败");
       return response.json();
@@ -558,6 +563,18 @@
     const course = data.courses.find((item) => item.code === code);
     if (!course) throw new Error("没有找到这门课程");
     renderCourse(data, course, courseDocuments[course.code]);
+    // 异步补载原始来源摘录，不阻塞课程详情首绘
+    if (course.sources && course.sources.length) {
+      MSDS.loadCourseDetails([code], { sources: true }).then((fullData) => {
+        const slot = document.getElementById("course-sources-slot");
+        if (!slot) return;
+        const freshCourse = fullData.courses.find((item) => item.code === code) || course;
+        const quoted = (freshCourse.sources || [])
+          .map((id) => ({ ...(fullData.sources[id] || {}), review: fullData.sourceReviews[id]?.[freshCourse.code] }))
+          .filter((item) => item.review);
+        slot.innerHTML = renderSourcesSectionHtml(fullData, quoted);
+      }).catch(() => { /* 来源摘录补载失败不影响主详情展示 */ });
+    }
     // 支持从评价中心跳转：#course-reviews 锚点定位到评价区并高亮提示
     if (window.location.hash === "#course-reviews") {
       requestAnimationFrame(() => {

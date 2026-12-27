@@ -393,10 +393,13 @@
 
   // ============ 用户个人课程评价（本地保存） ============
   // 数据结构：{ [courseCode]: { rating: 1-5, comment: string, updatedAt: ISO 字符串 } }
+  let storedReviewsCache = null;
   function getStoredReviews() {
+    if (storedReviewsCache) return storedReviewsCache;
     try {
       const parsed = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "{}");
-      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      storedReviewsCache = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      return storedReviewsCache;
     } catch {
       return {};
     }
@@ -408,18 +411,20 @@
   }
 
   function saveCourseReview(code, review) {
-    const all = getStoredReviews();
+    const all = { ...getStoredReviews() };
     all[String(code)] = {
       rating: Math.max(1, Math.min(5, Number(review.rating) || 0)),
       comment: String(review.comment || "").trim(),
       updatedAt: new Date().toISOString()
     };
+    storedReviewsCache = all;
     localStorage.setItem(REVIEWS_KEY, JSON.stringify(all));
   }
 
   function removeCourseReview(code) {
-    const all = getStoredReviews();
+    const all = { ...getStoredReviews() };
     delete all[String(code)];
+    storedReviewsCache = all;
     localStorage.setItem(REVIEWS_KEY, JSON.stringify(all));
   }
 
@@ -1283,12 +1288,16 @@
     EN_NAME_RE = keys.length ? new RegExp(keys.map(escapeRe).join("|"), "g") : null;
   }
 
+  let s2tMap = null;
   function s2t(s) {
+    if (!s2tMap) {
+      s2tMap = new Map();
+      for (let i = 0; i < S2T_SRC.length; i++) s2tMap.set(S2T_SRC[i], S2T_DST[i]);
+    }
     for (const [from, to] of HANT_FIX) s = s.split(from).join(to);
     let out = "";
     for (const ch of s) {
-      const i = S2T_SRC.indexOf(ch);
-      out += i >= 0 ? S2T_DST[i] : ch;
+      out += s2tMap.get(ch) || ch;
     }
     return out;
   }
@@ -1330,8 +1339,8 @@
   const I18N_SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "TEMPLATE"]);
   const I18N_ATTRS = ["placeholder", "aria-label", "title", "alt"];
 
-  function translateStringForDom(s) {
-    const lang = getStoredLang();
+  function translateStringForDom(s, cachedLang) {
+    const lang = cachedLang || getStoredLang();
     if (lang === "zh" || !s) return s;
     if (lang === "zh-Hant") return /[\u4e00-\u9fff]/.test(s) ? s2t(s) : s;
     const key = s.trim();
@@ -1361,9 +1370,11 @@
 
   let domObserver = null;
   let domTranslateScheduled = false;
+  const pendingDomRoots = new Set();
 
   function translateDOM(root) {
-    if (getStoredLang() === "zh" || !root) return;
+    const lang = getStoredLang();
+    if (lang === "zh" || !root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement;
@@ -1376,7 +1387,7 @@
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
-      const out = translateStringForDom(node.nodeValue);
+      const out = translateStringForDom(node.nodeValue, lang);
       if (out !== node.nodeValue) node.nodeValue = out;
     }
     // 属性
@@ -1385,26 +1396,40 @@
       for (const attr of I18N_ATTRS) {
         const v = el.getAttribute(attr);
         if (v && /[\u4e00-\u9fff]/.test(v)) {
-          const out = translateStringForDom(v);
+          const out = translateStringForDom(v, lang);
           if (out !== v) el.setAttribute(attr, out);
         }
       }
     }
-    if (document.title && /[\u4e00-\u9fff]/.test(document.title)) {
-      const out = translateStringForDom(document.title);
-      if (out !== document.title) document.title = out;
+    if (root === document.body || root === document.documentElement) {
+      if (document.title && /[\u4e00-\u9fff]/.test(document.title)) {
+        const out = translateStringForDom(document.title, lang);
+        if (out !== document.title) document.title = out;
+      }
     }
   }
 
-  function scheduleDomTranslate() {
-    if (getStoredLang() === "zh" || domTranslateScheduled) return;
+  function scheduleDomTranslate(mutations) {
+    if (getStoredLang() === "zh") return;
+    if (Array.isArray(mutations)) {
+      for (const m of mutations) {
+        if (m.target && m.target.nodeType === 1) pendingDomRoots.add(m.target);
+        for (const n of m.addedNodes || []) {
+          if (n && n.nodeType === 1) pendingDomRoots.add(n);
+        }
+      }
+    }
+    if (domTranslateScheduled) return;
     domTranslateScheduled = true;
     window.setTimeout(() => {
       domTranslateScheduled = false;
       if (!domObserver) return;
-      // 防抖窗口内到达的记录可能已被回调消费，直接全量扫 body 兜底
+      const roots = pendingDomRoots.size ? [...pendingDomRoots] : [document.body];
+      pendingDomRoots.clear();
       domObserver.disconnect();
-      translateDOM(document.body);
+      for (const r of roots) {
+        if (r && document.contains(r)) translateDOM(r);
+      }
       domObserver.observe(document.documentElement, { childList: true, subtree: true, characterData: false });
     }, 120);
   }

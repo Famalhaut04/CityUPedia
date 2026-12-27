@@ -186,18 +186,15 @@
   }
 
   Promise.all([
-    getJson("data/courses/index.json"),
     getJson("data/course-documents/index.json"),
     getJson("data/course-documents/images.json")
-  ]).then(([courseIndex, courseDocuments, imageIndex]) => {
-    const course = courseIndex.courses.find((item) => item.code === code);
-    if (!course) throw new Error("没有找到这门课程");
-    const courseDocument = courseDocuments[course.code];
+  ]).then(([courseDocuments, imageIndex]) => {
+    const courseDocument = courseDocuments[code];
     if (!courseDocument) throw new Error("这门课程暂时没有详细课程文件");
-    const imageDocument = imageIndex.courses?.[course.code];
+    const imageDocument = imageIndex.courses?.[code];
     if (!imageDocument) throw new Error("这门课程暂时没有可用的网页页图");
     return getJson(courseDocument.translation)
-      .then((translation) => render(course, courseDocument, translation, imageDocument));
+      .then((translation) => render({ code }, courseDocument, translation, imageDocument));
   }).catch((error) => {
     const backUrl = code ? `course.html?code=${encodeURIComponent(code)}` : "index.html";
     detail.innerHTML = `<div class="error-state">${MSDS.escapeHtml(error.message)}<br><a class="text-link" href="${backUrl}">返回课程详情</a></div>`;

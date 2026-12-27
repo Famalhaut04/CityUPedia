@@ -69,10 +69,18 @@
   // 从 prerequisites 里取出“且”关系的课程组，组内课程是“或”的关系：
   // "CS3334 and (MA2176 or MA2170 or MA2172)" → [[CS3334], [MA2176, MA2170, MA2172]]。
   // 只在课程代码紧邻 and 时切分，避免把 "Design and Analysis" 这类课程名切开。
+  let knownCourseCodes = null;
+  function getKnownCourseCodes() {
+    if (!knownCourseCodes || knownCourseCodes.size !== courses.length) {
+      knownCourseCodes = new Set(courses.map((c) => c.code));
+    }
+    return knownCourseCodes;
+  }
+
   function prereqGroups(course) {
     const text = course?.prerequisites;
     if (!text || text === "Nil") return [];
-    const known = new Set(courses.map((c) => c.code));
+    const known = getKnownCourseCodes();
     return String(text)
       .replace(/([A-Z0-9)])\s+and\s+(?=[A-Z]\d|\()/gi, "$1\n")
       .split(/[\n,，;；]/)
@@ -129,8 +137,8 @@
   }
 
   // 候选课程加入后是否会与"已选核心课"时间冲突（任一时段重叠即视为冲突）
-  function conflictsWithCore(course, primaryCrn, tutorialCrn) {
-    const cores = coreEvents();
+  function conflictsWithCore(course, primaryCrn, tutorialCrn, precomputedCores) {
+    const cores = precomputedCores || coreEvents();
     if (!cores.length) return false;
     const sections = uniqueMeetings(course, [primaryCrn, tutorialCrn].filter(Boolean)).map((section) => {
       const [st, et] = section.time.split(" - ");
@@ -166,19 +174,28 @@
   }
 
   function filterCourses() {
+    const q = searchTerm.toLowerCase();
     return programmeCourses().filter((course) => {
-      const haystack = `${course.code} ${course.programme_title}`.toLowerCase();
-      const matchesSearch = haystack.includes(searchTerm.toLowerCase());
-      const matchesFilter = activeFilter === "all"
-        || (activeFilter === "core" || activeFilter === "elective"
+      if (q) {
+        const haystack = course._searchHaystack || (course._searchHaystack = `${course.code} ${course.programme_title}`.toLowerCase());
+        if (!haystack.includes(q)) return false;
+      }
+      if (activeFilter !== "all") {
+        const matchesFilter = (activeFilter === "core" || activeFilter === "elective")
           ? requirementTypeOf(course) === activeFilter
-          : MSDS.getElectiveGroup(course, activeProgramme) === activeFilter);
-      // 星期筛选看该学期（筛选“全部”时看所有学期）的主课在哪几天上课
-      const { primaries } = splitFor(course, activeSemesterFilter === "all" ? "" : activeSemesterFilter);
-      const primaryDays = primaries.flatMap((section) => MSDS.sectionDays(section));
-      const matchesDay = activeDay === "all" || primaryDays.includes(activeDay);
-      const matchesSemester = activeSemesterFilter === "all" || MSDS.courseOfferedInSemester(course, activeSemesterFilter);
-      return matchesSearch && matchesFilter && matchesDay && matchesSemester;
+          : MSDS.getElectiveGroup(course, activeProgramme) === activeFilter;
+        if (!matchesFilter) return false;
+      }
+      if (activeSemesterFilter !== "all" && !MSDS.courseOfferedInSemester(course, activeSemesterFilter)) {
+        return false;
+      }
+      if (activeDay !== "all") {
+        // 星期筛选看该学期（筛选“全部”时看所有学期）的主课在哪几天上课
+        const { primaries } = splitFor(course, activeSemesterFilter === "all" ? "" : activeSemesterFilter);
+        const primaryDays = primaries.flatMap((section) => MSDS.sectionDays(section));
+        if (!primaryDays.includes(activeDay)) return false;
+      }
+      return true;
     });
   }
 
@@ -431,6 +448,11 @@
       return;
     }
 
+    const hasAnySelection = Object.keys(selections).length > 0;
+    const cachedCoreEvents = hasAnySelection ? coreEvents() : [];
+    const isEn = MSDS.getStoredLang() === "en";
+    const activeProgObj = currentProgramme();
+
     listElement.innerHTML = filtered.map((course) => {
       const rec = MSDS.getRecommendation(course);
       const isAdded = Boolean(selections[course.code]);
@@ -448,19 +470,19 @@
       const coreBadge = requirementTypeOf(course) === "core"
         ? '<span class="mini-badge core">核心</span>'
         : MSDS.recommendationBadge(rec, true);
-      const groupInfo = MSDS.getElectiveGroupInfo(currentProgramme(), MSDS.getElectiveGroup(course, activeProgramme));
+      const groupInfo = MSDS.getElectiveGroupInfo(activeProgObj, MSDS.getElectiveGroup(course, activeProgramme));
       const groupBadge = groupInfo ? `<span class="mini-badge group">${MSDS.escapeHtml(groupInfo.label_zh)}</span>` : "";
       const termBadge = MSDS.courseTerms(course).map((term) => `<span class="mini-badge term ${MSDS.termBadgeClass(term)}">${MSDS.escapeHtml(term)}</span>`).join("");
       const myReview = MSDS.getCourseReview(course.code);
       const reviewBadge = myReview ? `<span class="mini-badge review" title="我的评价：${Number(myReview.rating)} 星${myReview.comment ? " · " + MSDS.escapeHtml(myReview.comment) : ""}">已评 ${Number(myReview.rating)}★</span>` : "";
 
       // 前置课未满足 / 与核心课冲突的提示（仅在用户已加入至少一门课时才有意义）
-      const hasAnySelection = Object.keys(selections).length > 0;
       const unmet = hasAnySelection ? unmetPrereqs(course) : [];
       const coreConflict = hasAnySelection
+        && cachedCoreEvents.length > 0
         && !isAdded
         && requirementTypeOf(course) !== "core"
-        && primaryOptions.some((opt) => conflictsWithCore(course, MSDS.sectionKey(opt), null));
+        && primaryOptions.some((opt) => conflictsWithCore(course, MSDS.sectionKey(opt), null, cachedCoreEvents));
       const blockedClasses = [];
       if (unmet.length) blockedClasses.push("has-prereq-warning");
       if (coreConflict) blockedClasses.push("has-core-conflict");
@@ -472,7 +494,6 @@
         unmet.length ? `Prerequisites not added: ${unmet.map((group) => group.codes.join(" or ")).join(", ")}` : "",
         coreConflict ? "Time conflict with core course" : ""
       ].filter(Boolean).join(" · ");
-      const isEn = MSDS.getStoredLang() === "en";
       const blockMsg = isEn ? blockMsgEn : blockMsgZh;
       const blockHtml = blockMsg
         ? `<div class="course-block-warning" role="status">⚠️ ${MSDS.escapeHtml(blockMsg)}</div>`
@@ -896,6 +917,15 @@
   async function loadCurrentProgramme() {
     const loadId = ++programmeLoadId;
     programmeLoadError = "";
+    const targetCodes = [...new Set([...Object.keys(selections), ...programmeCourses().map((course) => course.code)])];
+    const needsLoad = targetCodes.some((code) => {
+      const c = courseByCode(code);
+      return c && (!c.sections_loaded || !c.reviews_loaded);
+    });
+    if (!needsLoad) {
+      renderLoadingStatus();
+      return;
+    }
     renderLoadingStatus();
     let repaint;
     const onProgress = () => {
@@ -903,10 +933,10 @@
       repaint = setTimeout(() => {
         repaint = null;
         if (loadId === programmeLoadId) renderAll();
-      }, 80);
+      }, 120);
     };
     try {
-      await MSDS.loadCourseDetails([...Object.keys(selections), ...programmeCourses().map((course) => course.code)], { onProgress, programme: activeProgramme });
+      await MSDS.loadCourseDetails(targetCodes, { onProgress, programme: activeProgramme });
     } catch (error) {
       if (loadId !== programmeLoadId) return;
       programmeLoadError = error.message;
@@ -1289,9 +1319,15 @@
   }
 
   function bindEvents() {
+    let searchDebounceTimer = null;
     document.getElementById("course-search").addEventListener("input", (event) => {
       searchTerm = event.target.value.trim();
-      renderCourseList();
+      clearTimeout(searchDebounceTimer);
+      if (!searchTerm) {
+        renderCourseList();
+        return;
+      }
+      searchDebounceTimer = setTimeout(renderCourseList, 120);
     });
 
     document.querySelector(".filter-row")?.addEventListener("click", (event) => {
@@ -1347,9 +1383,10 @@
     listElement.addEventListener("change", (event) => {
       const select = event.target.closest("[data-quick-section], [data-quick-tutorial]");
       if (!select) return;
-      const code = select.dataset.code;
+      const code = select.dataset.code || select.dataset.quickSection;
       if (!selections[code]) return;
       const course = courseByCode(code);
+      if (!course) return;
       if (select.hasAttribute("data-quick-section")) {
         selections[course.code] = selectionForPrimary(course, select.value);
       } else {
