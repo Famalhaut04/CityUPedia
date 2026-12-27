@@ -1868,22 +1868,22 @@
   }
 
   function initUpdateNotice() {
-    const noticeKey = "cityu-schedule-update-v201";
+    const noticeKey = "cityu-schedule-update-v202";
     try {
       if (localStorage.getItem(noticeKey) === "dismissed") return;
     } catch (e) { /* localStorage 不可用时仍显示通知 */ }
     const lang = getStoredLang();
     const isEn = lang === "en";
-    const zhTitle = "排课台更新 · v2.0.1";
-    const zhBody = "课程加载更快，班次按学期显示，未收录的学期会标明参考班次。课表支持周日与晚间班次，桌面端可直接下载 PDF。";
+    const zhTitle = "CityU Pedia 更新 · v2.0.2";
+    const zhBody = "补齐计算学院与工学院 Semester B 2026/27 全部开课班次（新增 131 门课 / 388 条班次），同步优化首屏传输、排课切班响应、评价中心分页与详情页加载速度。";
     const notice = document.createElement("div");
     notice.className = "update-notice";
     notice.setAttribute("role", "status");
     notice.innerHTML =
       '<div class="update-notice-body">' +
-        '<strong>' + (isEn ? "Timetable Planner Update · v2.0.1" : T(zhTitle)) + '</strong>' +
+        '<strong>' + (isEn ? "CityU Pedia Update · v2.0.2" : T(zhTitle)) + '</strong>' +
         '<span>' + (isEn
-          ? "Courses load faster, and sections are grouped by term. Sections shown for reference are labelled. The timetable supports Sunday and evening classes, and PDF downloads are available on desktop."
+          ? "Added full Semester B 2026/27 schedules for College of Computing and College of Engineering (131 courses / 388 sections), plus faster initial load, snappier timetable switching, paginated review search, and non-blocking course details."
           : T(zhBody)) +
         '</span>' +
       '</div>' +
