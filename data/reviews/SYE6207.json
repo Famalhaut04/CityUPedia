@@ -1,1 +1,15 @@
-{"course_code": "SYE6207", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "SYE6207",
+  "level": "recommended",
+  "verdict": "开卷有原题 · 含设备参观实验",
+  "summary": "期中 + 作业 + 开卷期末，讲授半导体制造与表征设备并含参观实验课，老师友善、开卷且有原题，整体难度不大。",
+  "tags": [
+    "期末开卷",
+    "含原题",
+    "老师友善"
+  ],
+  "source_ids": [
+    "xhs_6a0db44a00"
+  ],
+  "last_updated": "2026-12-30"
+}

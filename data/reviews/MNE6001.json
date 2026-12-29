@@ -1,1 +1,16 @@
-{"course_code": "MNE6001", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "MNE6001",
+  "level": "recommended",
+  "verdict": "偏理论给分好 · 老师友善",
+  "summary": "CAD/CAE 理论课（无软件实操），全开卷期中（近似 tutorial 计算）+ 2 次作业 + 综述小组展示 + 闭卷期末（计算与概念各半），老师友善可中文交流且给分很好。",
+  "tags": [
+    "期中全开卷",
+    "老师友善",
+    "给分友好"
+  ],
+  "source_ids": [
+    "xhs_6a0d2ca900",
+    "xhs_6a6f194d00"
+  ],
+  "last_updated": "2026-12-30"
+}

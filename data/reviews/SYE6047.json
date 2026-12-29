@@ -1,11 +1,15 @@
 {
   "course_code": "SYE6047",
-  "level": "unknown",
-  "verdict": "暂无评价",
-  "summary": "Quality Improvement: Systems and Methodologies。MSVC 选修课，官方标注 SemA 开课。Semester A 共 3 个班次，其中 1 个仅限 MSVC 学生注册。",
+  "level": "good",
+  "verdict": "总体好评 · 简答送分选择偏细",
+  "summary": "50% 小组 + 50% 闭卷期末，课间有纸质签到；期末选择题考 PPT 细节但简答计算简单，总体好评。",
   "tags": [
-    "系统工程"
+    "有签到",
+    "闭卷考试",
+    "总体好评"
   ],
-  "source_ids": [],
-  "last_updated": "2026-08-24"
+  "source_ids": [
+    "xhs_6956027b00"
+  ],
+  "last_updated": "2026-12-30"
 }

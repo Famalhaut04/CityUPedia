@@ -1,1 +1,17 @@
-{"course_code": "SYE6105", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "SYE6105",
+  "level": "caution",
+  "verdict": "概率计算多 · 期末难度较大",
+  "summary": "每节随堂 quiz（取高分）+ 2–3 人编程小组报告 + 半开卷期末（双面 A4）。偏概率论与机器学习计算，平时简单但期末考试难度较大。",
+  "tags": [
+    "随堂Quiz",
+    "编程项目",
+    "半开卷A4",
+    "期末较难"
+  ],
+  "source_ids": [
+    "xhs_6a0d398a00",
+    "xhs_6a0c569400"
+  ],
+  "last_updated": "2026-12-30"
+}

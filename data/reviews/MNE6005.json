@@ -1,1 +1,15 @@
-{"course_code": "MNE6005", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "MNE6005",
+  "level": "recommended",
+  "verdict": "无考试核心课 · 作业加项目",
+  "summary": "两位老师合教微系统技术，考核为 2 次作业 + 小组报告 + 小组展示，是机械系少见的完全无笔试核心课。",
+  "tags": [
+    "无考试",
+    "小组项目",
+    "核心课"
+  ],
+  "source_ids": [
+    "xhs_6a0d2ca900"
+  ],
+  "last_updated": "2026-12-30"
+}

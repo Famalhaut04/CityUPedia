@@ -3,7 +3,24 @@
   "level": "caution",
   "verdict": "压分需谨慎",
   "summary": "据多份社区选课笔记（经 CityU-CS-Guide 项目交叉核验）：难度偏难、给分偏严（压分）、工作量重；考试开卷。作业、paper review 与小组项目都不少；开卷期末题量大，PPT 里的计算和画图几乎都会考。想混学分的不建议选；偏开发、能跟上调度/虚拟化内容的体会相对好一些。",
-  "tags": ["开卷", "小组项目", "项目实践", "tutorial多"],
-  "source_ids": ["cityu_cs_guide", "xhs_g682d5b26", "xhs_g682dfcfd", "xhs_g6878c023"],
-  "last_updated": "2026-09-11"
+  "tags": [
+    "开卷",
+    "小组项目",
+    "项目实践",
+    "tutorial多",
+    "无考勤",
+    "AWS实操",
+    "期末题量大",
+    "期末开卷"
+  ],
+  "source_ids": [
+    "cityu_cs_guide",
+    "xhs_g682d5b26",
+    "xhs_g682dfcfd",
+    "xhs_g6878c023",
+    "xhs_6878c02300",
+    "xhs_6a0c1fc800",
+    "xhs_6a0f291400"
+  ],
+  "last_updated": "2026-12-30"
 }

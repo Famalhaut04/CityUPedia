@@ -1,13 +1,15 @@
 {
-    "course_code":  "DSC8007",
-    "tags":  [
-
-             ],
-    "verdict": "暂无评价",
-    "level": "unknown",
-    "summary":  "",
-    "last_updated":  "2026-08-12",
-    "source_ids":  [
-
-                   ]
+  "course_code": "DSC8007",
+  "level": "neutral",
+  "verdict": "深度学习 · 作业工作量较大",
+  "summary": "系统讲授深度学习内容，小红书学生反馈平时作业较多、整体工作量偏大，建议合理搭配其余课程。",
+  "tags": [
+    "深度学习",
+    "作业较多",
+    "工作量大"
+  ],
+  "source_ids": [
+    "xhs_677e30de00"
+  ],
+  "last_updated": "2026-12-30"
 }

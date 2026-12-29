@@ -1,1 +1,17 @@
-{"course_code": "SYE6202", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "SYE6202",
+  "level": "neutral",
+  "verdict": "无Pre给分可 · 闭卷工艺概念极多",
+  "summary": "期中 30% + 小组项目 30% + 全闭卷期末 40%（无汇报），覆盖光刻/注入/CMP/刻蚀全流程，内容极多偏概念理解无计算，期末只考后半学期，给分不错。",
+  "tags": [
+    "无Pre",
+    "闭卷考试",
+    "概念繁多",
+    "给分不错"
+  ],
+  "source_ids": [
+    "xhs_6a0db44a00",
+    "xhs_6a0c569400"
+  ],
+  "last_updated": "2026-12-30"
+}

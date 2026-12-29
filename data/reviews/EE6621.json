@@ -1,1 +1,15 @@
-{"course_code": "EE6621", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "EE6621",
+  "level": "neutral",
+  "verdict": "平时占70% · AI建模小组项目为主",
+  "summary": "平时期末七三开，核心为分阶段 AI 小组项目（含 2 次 pre + 2 次个人作业，占 60%），配合纸质开卷 quiz 与期末；专有名词较多，需提前整理 PPT。",
+  "tags": [
+    "项目占比高",
+    "纸质开卷",
+    "专有名词多"
+  ],
+  "source_ids": [
+    "xhs_69fdef8e00"
+  ],
+  "last_updated": "2026-12-30"
+}

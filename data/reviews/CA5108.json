@@ -1,1 +1,15 @@
-{"course_code": "CA5108", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "CA5108",
+  "level": "recommended",
+  "verdict": "BIM实操课 · 无期末考推荐",
+  "summary": "学习 Revit、Naviswork 等 BIM 实用建模软件，考核为个人作业 + 期中 + 小组作业，无期末笔试，适合建筑与项目管理方向。",
+  "tags": [
+    "无期末考",
+    "BIM实操",
+    "实用推荐"
+  ],
+  "source_ids": [
+    "xhs_6650f32300"
+  ],
+  "last_updated": "2026-12-30"
+}

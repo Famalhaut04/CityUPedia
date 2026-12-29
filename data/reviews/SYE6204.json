@@ -1,1 +1,17 @@
-{"course_code": "SYE6204", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "SYE6204",
+  "level": "good",
+  "verdict": "物理推导难 · 半开卷多作业原题",
+  "summary": "秦琦教授授课，期中 35% + 半开卷期末 35%（带 1 页 cheatsheet）+ 小组报告 30% + 5 次作业 5% bonus。半导体物理计算较难但考试多作业原题，适合半导体方向（近期有调整至暑期开设情况）。",
+  "tags": [
+    "半开卷A4",
+    "作业原题",
+    "暑期可选",
+    "物理偏难"
+  ],
+  "source_ids": [
+    "xhs_6a8828ff00",
+    "xhs_6956027b00"
+  ],
+  "last_updated": "2026-12-30"
+}

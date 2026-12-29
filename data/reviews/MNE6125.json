@@ -1,1 +1,15 @@
-{"course_code": "MNE6125", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "MNE6125",
+  "level": "neutral",
+  "verdict": "工程数学 · 8次作业加双考",
+  "summary": "两位老师分讲向量矩阵与 ODE/拉普拉斯变换，共 8 次作业，闭卷期中 + 半开卷期末，适合数理基础稳健者。",
+  "tags": [
+    "工程数学",
+    "作业较多",
+    "半开卷期末"
+  ],
+  "source_ids": [
+    "xhs_6a0d2ca900"
+  ],
+  "last_updated": "2026-12-30"
+}

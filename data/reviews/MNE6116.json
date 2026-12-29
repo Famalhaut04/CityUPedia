@@ -1,1 +1,15 @@
-{"course_code": "MNE6116", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "MNE6116",
+  "level": "caution",
+  "verdict": "力学难度大 · 作业含考试原题",
+  "summary": "2 次作业 + 小组展示报告 + 闭卷期末，老师首节课即提示难度较高，但平时作业中包含考试原题。",
+  "tags": [
+    "难度较高",
+    "闭卷考试",
+    "作业含原题"
+  ],
+  "source_ids": [
+    "xhs_6a0d2ca900"
+  ],
+  "last_updated": "2026-12-30"
+}

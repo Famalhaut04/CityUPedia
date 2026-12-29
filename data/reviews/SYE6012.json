@@ -1,11 +1,17 @@
 {
   "course_code": "SYE6012",
-  "level": "unknown",
-  "verdict": "暂无评价",
-  "summary": "Technological Innovation and Entrepreneurship。MSVC 选修课，官方标注 SemB 开课。Semester A 2026/27 的 AIMS 快照中没有班次，需等对应学期开放后再查。",
+  "level": "neutral",
+  "verdict": "评价两极 · 强调考勤任务碎",
+  "summary": "强调 80% 考勤，含前期个人方案/专利报告、wk12 展示与 wk13 课堂计划书或开卷期末。有同学认为实践性强，也有同学吐槽 DDL/评分占比变动大且给分偏严。",
   "tags": [
-    "系统工程"
+    "有考勤",
+    "评价两极",
+    "任务较碎"
   ],
-  "source_ids": [],
-  "last_updated": "2026-08-24"
+  "source_ids": [
+    "xhs_6a0d398a00",
+    "xhs_6a0db44a00",
+    "xhs_67ff423400"
+  ],
+  "last_updated": "2026-12-30"
 }

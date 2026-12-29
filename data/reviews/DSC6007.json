@@ -1,13 +1,16 @@
 {
-    "course_code":  "DSC6007",
-    "tags":  [
-
-             ],
-    "verdict": "暂无评价",
-    "level": "unknown",
-    "summary":  "",
-    "last_updated":  "2026-08-12",
-    "source_ids":  [
-
-                   ]
+  "course_code": "DSC6007",
+  "level": "strong",
+  "verdict": "口碑极佳 · 强化学习高分推荐",
+  "summary": "Clint 教授风趣大方，主讲强化学习核心内容；2 次作业 + 小组项目 + 期中期末（选择+大题计算）。内容有深度但考试友好，认真复习较易拿 A。",
+  "tags": [
+    "强化学习",
+    "老师友善",
+    "考试友好",
+    "高分推荐"
+  ],
+  "source_ids": [
+    "xhs_695d3eb300"
+  ],
+  "last_updated": "2026-12-30"
 }

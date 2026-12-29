@@ -1,1 +1,15 @@
-{"course_code": "CA5018", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "CA5018",
+  "level": "caution",
+  "verdict": "力学与上机硬核 · 非擅长慎选",
+  "summary": "涉及 MathCAD 上机与风荷载力学，考核为个人作业 + 测试 + 期末考试；擅长流体力学与计算推荐，否则慎选。",
+  "tags": [
+    "MathCAD",
+    "力学计算",
+    "谨慎选择"
+  ],
+  "source_ids": [
+    "xhs_6650f32300"
+  ],
+  "last_updated": "2026-12-30"
+}

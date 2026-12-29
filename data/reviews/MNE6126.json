@@ -1,1 +1,15 @@
-{"course_code": "MNE6126", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "MNE6126",
+  "level": "neutral",
+  "verdict": "前半难后半易 · 两次半开卷",
+  "summary": "两位老师合教传感器，前半学期 2 次作业与半开卷期中量大且难，后半学期 2 次作业与半开卷期末相对容易，另含小组展示。",
+  "tags": [
+    "半开卷考试",
+    "期中较难",
+    "小组展示"
+  ],
+  "source_ids": [
+    "xhs_6a0d2ca900"
+  ],
+  "last_updated": "2026-12-30"
+}

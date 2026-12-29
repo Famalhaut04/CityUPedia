@@ -1,1 +1,16 @@
-{"course_code": "CA5603", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "CA5603",
+  "level": "neutral",
+  "verdict": "无期末门槛低 · 高分段偏紧",
+  "summary": "专业研究方法，无期末考（个人作业 + 期中 + 小组作业），利于科研写作但高分段存在压分，冲 A/A+ 需谨慎。",
+  "tags": [
+    "无期末考",
+    "高分段紧",
+    "科研写作"
+  ],
+  "source_ids": [
+    "xhs_66ce00ec00",
+    "xhs_6650f32300"
+  ],
+  "last_updated": "2026-12-30"
+}

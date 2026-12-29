@@ -1,1 +1,18 @@
-{"course_code": "EE6620", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "EE6620",
+  "level": "caution",
+  "verdict": "线代做题课 · 零基础慎选",
+  "summary": "无考勤，8 次作业（批改严）+ 开卷期中（普遍反映很难）+ 闭卷期末（考前给样卷重合度高但计算量大）。自动化/控制背景可选，零基础面对大量矩阵推导较吃力。",
+  "tags": [
+    "无考勤",
+    "数学推导",
+    "期中很难",
+    "零基础慎选"
+  ],
+  "source_ids": [
+    "xhs_6a0c857700",
+    "xhs_6a0d54c900",
+    "xhs_6a0d398a00"
+  ],
+  "last_updated": "2026-12-30"
+}

@@ -1,1 +1,17 @@
-{"course_code": "MNE5112", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "MNE5112",
+  "level": "caution",
+  "verdict": "隔周汇报耗精力 · 期末PPT厚",
+  "summary": "无作业无期中，但小组三维建模/拓扑优化项目需每两周全员上台汇报，非常耗时；期末虽开卷不限纸质材料，但 PPT 达 500 页且不划重点（80%课件+20%论文阅读），多位同学反馈折磨。",
+  "tags": [
+    "高频Pre",
+    "PPT极厚",
+    "期末开卷",
+    "工作量大"
+  ],
+  "source_ids": [
+    "xhs_6a0d2ca900",
+    "xhs_6a6f194d00"
+  ],
+  "last_updated": "2026-12-30"
+}

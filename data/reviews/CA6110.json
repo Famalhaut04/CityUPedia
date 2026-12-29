@@ -1,1 +1,15 @@
-{"course_code": "CA6110", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "CA6110",
+  "level": "caution",
+  "verdict": "数理统计与SPSS · 数学弱慎选",
+  "summary": "考核为个人作业 + 测试 + 期末考试，涉及 SPSS 与统计建模；数学统计基础好推荐，否则慎选。",
+  "tags": [
+    "数理统计",
+    "SPSS",
+    "数学弱慎选"
+  ],
+  "source_ids": [
+    "xhs_6650f32300"
+  ],
+  "last_updated": "2026-12-30"
+}

@@ -1,1 +1,15 @@
-{"course_code": "EE6622", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "EE6622",
+  "level": "good",
+  "verdict": "任务略多但难度友好 · 可带A4",
+  "summary": "3 次作业 + 1 个项目 + 2 次 lab + 2 次 quiz + 期末 1 张 cheatsheet。平时事略多但难度不大，期末提前给题型分布、计算题源自作业微改（计算量大），投入精力较稳过。",
+  "tags": [
+    "半开卷A4",
+    "题型透明",
+    "计算量大"
+  ],
+  "source_ids": [
+    "xhs_6a0d346600"
+  ],
+  "last_updated": "2026-12-30"
+}

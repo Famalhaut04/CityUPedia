@@ -1,1 +1,17 @@
-{"course_code": "EE6427", "level": "unknown", "verdict": "暂无评价", "summary": "", "tags": [], "source_ids": [], "last_updated": "2026-09-16"}
+{
+  "course_code": "EE6427",
+  "level": "caution",
+  "verdict": "极硬核硬件课 · 非电气背景慎选",
+  "summary": "无考勤无 quiz，3 次作业 + 2 次实验 + 闭卷期末（5 选 4 大题）。教授负责且学术氛围浓，但手写板书难读且期末难度极高、不靠记忆重推导，非电子电气背景强烈慎选。",
+  "tags": [
+    "难度极高",
+    "非科班慎选",
+    "闭卷考试",
+    "手写板书"
+  ],
+  "source_ids": [
+    "xhs_6a0d346600",
+    "xhs_6a0c857700"
+  ],
+  "last_updated": "2026-12-30"
+}
